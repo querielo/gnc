@@ -12,6 +12,11 @@ requires-python = ">=3.9"
 authors = [{name = "Kirill Osipov"}]
 keywords = ["genomics", "pangenome", "compression", "bioinformatics", "zero-decode"]
 
+[project.urls]
+Repository = "https://github.com/querielo/gnc"
+Documentation = "https://github.com/querielo/gnc/tree/main/python"
+Issues = "https://github.com/querielo/gnc/issues"
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["pygnc*"]

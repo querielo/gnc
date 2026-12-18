@@ -8,9 +8,11 @@ GNC stores FASTA files losslessly. Extract intervals, compute sketches and compa
 
 ## Build
 
-Use a C++20 compiler, CMake, zlib and Zstandard development packages. Tests also use Python 3. On Debian or Ubuntu install `build-essential cmake pkg-config zlib1g-dev libzstd-dev python3`.
+Clone the [GNC repository](https://github.com/querielo/gnc) with an account that has access. Use a C++20 compiler, CMake, zlib and Zstandard development packages. Tests also use Python 3. On Debian or Ubuntu install `build-essential cmake pkg-config zlib1g-dev libzstd-dev python3`.
 
 ```sh
+git clone https://github.com/querielo/gnc.git
+cd gnc
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGNC_NATIVE_OPT=OFF
 cmake --build build -j 2
 ctest --test-dir build --output-on-failure

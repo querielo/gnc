@@ -380,7 +380,7 @@ For structural archives the critical limit is the set of comparable positions. R
 
 ## Availability and reproducibility
 
-The MIT-licensed package provides C++20 sources, bindings, tests, independent oracles, commands, hashes, raw trials and table generators. The query supplement defines secondary estimators. The benchmark supplement provides settings, quartiles, setup costs, peak memory and a second-host replication script.
+The MIT-licensed package at <https://github.com/querielo/gnc> (access required) provides C++20 sources, bindings, tests, independent oracles, commands, hashes, raw trials and table generators. The query supplement defines secondary estimators. The benchmark supplement provides settings, quartiles, setup costs, peak memory and a second-host replication script.
 
 ## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 

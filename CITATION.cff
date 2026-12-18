@@ -2,6 +2,7 @@ cff-version: 1.2.0
 title: "Generator Numeration: Exact Queries Without Full Genome Decompression"
 message: "If you use GNC in academic work, please cite this repository and accompanying manuscript."
 type: software
+repository-code: https://github.com/querielo/gnc
 authors:
   - family-names: Osipov
     given-names: Kirill

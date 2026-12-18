@@ -1,6 +1,6 @@
 # pygnc
 
-Python bindings for the GNC archive library. From the project root, build GNC and run `python -m pip install ./python`. Point the wrapper at the shared library or install the `gnc` executable on PATH.
+Python bindings for the [GNC archive library](https://github.com/querielo/gnc). From the project root, build GNC and run `python -m pip install ./python`. Point the wrapper at the shared library or install the `gnc` executable on PATH.
 
 ```python
 import pygnc

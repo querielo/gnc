@@ -4,6 +4,7 @@ libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
 includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
 
 Name: gnc
+URL: https://github.com/querielo/gnc
 Description: Lossless pan-genome archives for zero-decode analytics (libgnc C ABI)
 Version: @PROJECT_VERSION@
 Libs: -L${libdir} -lgnc
