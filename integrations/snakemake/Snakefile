@@ -1,0 +1,70 @@
+# snakemake -s integrations/snakemake/Snakefile --cores 8 sample.sketch.json
+# Supply sample.fa.gz or set --config suffix=.fa before the first run.
+SUFFIX = config.get("suffix", ".fa.gz")
+
+
+rule gnc_pack:
+    input:
+        "{sample}" + SUFFIX
+    output:
+        archive="{sample}.gnc",
+        audit="{sample}.verified.json"
+    shell:
+        """
+        gnc pack {input:q} {output.archive:q}
+        gnc verify {output.archive:q} > {output.audit:q}
+        """
+
+
+rule gnc_reports:
+    input:
+        archive="{sample}.gnc",
+        audit="{sample}.verified.json"
+    output:
+        lengths="{sample}.sizes",
+        counts="{sample}.composition.tsv",
+        gaps="{sample}.gaps.bed",
+        qc="{sample}.qc.json"
+    shell:
+        """
+        gnc sizes --zero-decode {input.archive:q} > {output.lengths:q}
+        gnc composition --zero-decode {input.archive:q} > {output.counts:q}
+        gnc gaps --zero-decode {input.archive:q} > {output.gaps:q}
+        gnc qc --zero-decode {input.archive:q} > {output.qc:q}
+        """
+
+
+rule gnc_sketch:
+    input:
+        archive="{sample}.gnc",
+        audit="{sample}.verified.json"
+    output:
+        "{sample}.sketch.json"
+    threads: 8
+    shell:
+        "gnc sketch --zero-decode {input.archive:q} > {output:q}"
+
+
+rule gnc_intervals:
+    input:
+        archive="{sample}.gnc",
+        audit="{sample}.verified.json",
+        bed="{sample}.bed"
+    output:
+        "{sample}.intervals.fa"
+    shell:
+        "gnc bed --by-name --zero-decode {input.archive:q} {input.bed:q} --out {output:q}"
+
+
+rule gnc_fasta:
+    input:
+        archive="{sample}.gnc",
+        audit="{sample}.verified.json"
+    output:
+        fasta="{sample}.normalized.fa",
+        index="{sample}.normalized.fa.fai"
+    shell:
+        """
+        gnc faidx --zero-decode {input.archive:q} --all --out {output.fasta:q}
+        gnc faidx --zero-decode {input.archive:q} --out {output.index:q}
+        """

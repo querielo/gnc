@@ -1,0 +1,183 @@
+--- a/src/parse.inc
++++ b/src/parse.inc
+@@ -1,70 +1,3 @@
+-// Reuse rejected root seeds without another hash table. A diagonal needs
+-// two disjoint seeds. Overlapping chains and overflow are ambiguous.
+-struct RootChain {
+-    struct Hit {
+-        i64 origin;
+-        size_t first, end;
+-        bool reverse;
+-    };
+-    std::array<Hit, 8> hits{};
+-    size_t count = 0;
+-
+-    void add(size_t pos, size_t ref, size_t k, bool rc) {
+-        const i64 origin = rc ? i64(ref + k + pos) : i64(ref) - i64(pos);
+-        for (size_t j = 0; j < count && j < hits.size(); ++j) {
+-            auto& h = hits[j];
+-            if (h.origin != origin || h.reverse != rc) continue;
+-            if (pos >= h.first + k) h.end = pos + k;
+-            return;
+-        }
+-        if (count < hits.size()) hits[count++] = {origin, pos, 0, rc};
+-        else count = hits.size() + 1;
+-    }
+-
+-    void visit(size_t len, auto copy) const {
+-        if (count > hits.size()) return;
+-        const Hit *first = nullptr, *last = nullptr;
+-        for (size_t j = 0; j < count; ++j) {
+-            const auto& h = hits[j];
+-            if (!h.end || h.end > len) continue;
+-            if (last && last->end > h.first) return;
+-            if (!first) first = &h;
+-            last = &h;
+-        }
+-        // Keep the gap between diagonals unassigned.
+-        for (size_t j = 0; j < count; ++j) {
+-            const auto& h = hits[j];
+-            if (!h.end || h.end > len) continue;
+-            const size_t lo = &h == first ? 0 : h.first;
+-            const size_t hi = &h == last ? len : h.end;
+-            const i64 off = h.reverse ? h.origin - i64(hi) : h.origin + i64(lo);
+-            if (off >= 0) copy(lo, hi, static_cast<size_t>(off), h.reverse);
+-        }
+-    }
+-};
+-
+-// Check the entire ungapped span. In each block, matching the root must
+-// beat both a strict majority and predicting the most frequent symbol.
+-static bool verify_root_copy(const u8* seq, const u8* ref, size_t len, bool rc, std::vector<SnpsTmp>& edits) {
+-    constexpr size_t block = 128;
+-    if (len < block) return false;
+-    edits.clear();
+-    for (size_t start = 0; start < len;) {
+-        const size_t end = len - start < 2 * block ? len : start + block;
+-        size_t counts[4]{}, matches = 0;
+-        for (size_t i = start; i < end; ++i) {
+-            const auto a = TBL.b2i[seq[i]], b = TBL.b2i[rc ? TBL.comp_ascii[ref[len - 1 - i]] : ref[i]];
+-            if (a >= 4 || b >= 4) return false;
+-            ++counts[a];
+-            if (a == b) ++matches;
+-            else edits.push_back({static_cast<u32>(i), TBL.alt_enc[b][a]});
+-        }
+-        if (2 * matches <= end - start || matches <= *std::max_element(counts, counts + 4)) return false;
+-        start = end;
+-    }
+-    return true;
+-}
+-
+ // Seed matches in both orientations. Flush pending literals before emitting each accepted copy.
+ template <int K_VAL>
+ static StreamBundle parse_records(const FastaData& fd, const GncOptions& opt, const std::vector<std::vector<u8>>* lc_in,
+@@ -136,6 +69,29 @@
+                 novel_spans->back().len = new_end - novel_spans->back().start;
+             } else {
+                 novel_spans->push_back({s0, s1 - s0});
++            }
++        };
++
++        auto emit_lit = [&](size_t start_p, size_t len) {
++            if (len == 0) return;
++            const u8* ptr = sp + start_p;
++            out_sb.ops.push_back(OP_LIT);
++            put_vint(out_sb.lens, len);
++            out_sb.lit_raw.insert(out_sb.lit_raw.end(), ptr, ptr + len);
++            if (has_lc) {
++                out_sb.lc_xor_raw.insert(out_sb.lc_xor_raw.end(), lcp + start_p, lcp + start_p + len);
++            }
++            if (is_rec0) {
++                if (dyn_arena->size() + len <= eff_max_arena) {
++                    size_t old_sz = dyn_arena->size();
++                    dyn_arena->insert(dyn_arena->end(), ptr, ptr + len);
++                    if (has_lc) dyn_lc_arena->insert(dyn_lc_arena->end(), lcp + start_p, lcp + start_p + len);
++                    if (len >= MIN_INDEX_LIT) {
++                        dyn_index->index_region(dyn_arena->data(), old_sz, len, stride);
++                    }
++                }
++            } else if (len >= MIN_INDEX_LIT) {
++                record_span(start_p, start_p + len);
+             }
+         };
+ 
+@@ -197,42 +153,6 @@
+             }
+         };
+ 
+-        auto literal = [&](size_t start_p, size_t len) {
+-            if (len == 0) return;
+-            const u8* ptr = sp + start_p;
+-            out_sb.ops.push_back(OP_LIT);
+-            put_vint(out_sb.lens, len);
+-            out_sb.lit_raw.insert(out_sb.lit_raw.end(), ptr, ptr + len);
+-            if (has_lc) {
+-                out_sb.lc_xor_raw.insert(out_sb.lc_xor_raw.end(), lcp + start_p, lcp + start_p + len);
+-            }
+-            if (is_rec0) {
+-                if (dyn_arena->size() + len <= eff_max_arena) {
+-                    size_t old_sz = dyn_arena->size();
+-                    dyn_arena->insert(dyn_arena->end(), ptr, ptr + len);
+-                    if (has_lc) dyn_lc_arena->insert(dyn_lc_arena->end(), lcp + start_p, lcp + start_p + len);
+-                    if (len >= MIN_INDEX_LIT) {
+-                        dyn_index->index_region(dyn_arena->data(), old_sz, len, stride);
+-                    }
+-                }
+-            } else if (len >= MIN_INDEX_LIT) {
+-                record_span(start_p, start_p + len);
+-            }
+-        };
+-
+-        RootChain chain;
+-        auto emit_lit = [&](size_t start, size_t len) {
+-            size_t cursor = 0;
+-            chain.visit(len, [&](size_t lo, size_t hi, size_t off, bool rc) {
+-                if (off > base_size || hi - lo > base_size - off) return;
+-                if (!verify_root_copy(sp + start + lo, ro_arena.data() + off, hi - lo, rc, snps_fwd_cand)) return;
+-                literal(start + cursor, lo - cursor);
+-                emit_copy(start + lo, hi - lo, off, rc, snps_fwd_cand);
+-                cursor = hi;
+-            });
+-            literal(start + cursor, len - cursor);
+-        };
+-
+         // Budget two eight-byte descriptors for splitting a packed literal.
+         // Four bases per byte makes the break-even score 64.
+         const i32 min_score = opt.interval_index ? 64 : is_rec0 ? 34 : 16;
+@@ -245,7 +165,6 @@
+         size_t miss_streak = 0;
+         int just_matched = 0;
+         auto restart = [&](int direction) {
+-            chain.count = 0;
+             lit_start = pos;
+             fwd_k = rc_k = 0;
+             valid = miss_streak = 0;
+@@ -422,8 +341,6 @@
+             bool best_is_rc = false;
+             snps_best.clear();
+ 
+-            size_t root_hits = 0, root_pos = 0;
+-            bool root_rc = false;
+             auto try_seed = [&](size_t pos_in_arena, bool reverse) {
+                 size_t end = pos_in_arena + K;
+                 if (end > arena.size()) return;
+@@ -432,11 +349,6 @@
+                         if (sp[kstart + j] != TBL.comp_ascii[arena[end - 1 - j]]) return;
+                 } else if (std::memcmp(sp + kstart, arena.data() + pos_in_arena, K) != 0)
+                     return;
+-                if (!is_rec0 && end <= base_size && base_size <= ro_arena.size()) {
+-                    ++root_hits;
+-                    root_pos = pos_in_arena;
+-                    root_rc = reverse;
+-                }
+                 size_t back = extend_back(sp, kstart, lit_start, arena.data(), reverse ? end : pos_in_arena, arena.size(),
+                                           mm_pen, x_drop, snps_back_cand, reverse);
+                 i32 score;
+@@ -546,7 +458,6 @@
+                 pos = mstart + best_len;
+                 restart(best_is_rc ? 2 : 1);
+             } else {
+-                if (root_hits == 1) chain.add(kstart - lit_start, root_pos, K, root_rc);
+                 ++pos;
+                 ++miss_streak;
+             }

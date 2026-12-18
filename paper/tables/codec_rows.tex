@@ -1,0 +1,17 @@
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Input & Codec & MB & Encode s & Decode s & Enc.\ MiB & Dec.\ MiB \\
+\midrule
+Col-0 & GNC pack & 38.60 & 21.31 & 1.25 & 916 & 713 \\
+ & AGC & 35.82 & 18.42 & 1.02 & 1049 & 223 \\
+ & MBGC 1 & 34.92 & 26.39 & 6.51 & 2155 & 728 \\
+ & NAF 1 & 86.43 & 0.87 & 0.34 & 7 & 5 \\
+ & gzip 6 & 101.77 & 66.31 & 1.24 & 2 & 2 \\
+\midrule
+Yeast & GNC pack & 71.26 & 33.69 & 1.04 & 1058 & 793 \\
+ & AGC & 49.60 & 217.53 & 10.17 & 655 & 162 \\
+ & MBGC 1 & 40.48 & 20.86 & 5.33 & 982 & 602 \\
+ & NAF 1 & 83.60 & 0.63 & 0.29 & 7 & 5 \\
+ & gzip 6 & 98.01 & 54.91 & 0.98 & 2 & 2 \\
+\bottomrule
+\end{tabular}

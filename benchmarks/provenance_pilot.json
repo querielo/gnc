@@ -1,0 +1,6636 @@
+{
+  "driver": "c09757043dbc558f007f9fa97c568719f22d35f20e8238988e072b40881c63e4",
+  "binaries": {
+    "gnc-prior": "f6f84ab014896ebf6de35a331a8ab50ac61acaed930ac14598e98622ac44ad43",
+    "gnc": "da3551a426e14ba758d66edff612b6626e11d508da2ff9bd2200c271f15d7866"
+  },
+  "results": {
+    "root-0": {
+      "input": "768cb035b0b3c02846b7cdaeec2e922dfe51034ccece9428c20daacc76d6aefe",
+      "records": 15,
+      "builds": {
+        "gnc": {
+          "encode": [
+            17.2129,
+            9808
+          ],
+          "decode": [
+            4.3443,
+            6740
+          ],
+          "coverage": [
+            18.7436,
+            12332
+          ],
+          "bytes": 213273,
+          "archive": "442e563f263f68bc3d1804a1251b227c38180df1bcdec6deebfa9c4bcedd80ad",
+          "restored": "768cb035b0b3c02846b7cdaeec2e922dfe51034ccece9428c20daacc76d6aefe",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 21220,
+              "reported": 21026,
+              "correct": 21026
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 20675,
+              "reported": 20557,
+              "correct": 20557
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 20047,
+              "reported": 18427,
+              "correct": 18427
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 20973,
+              "reported": 19815,
+              "correct": 19815
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 20885,
+              "reported": 20885,
+              "correct": 20885
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 21051,
+              "reported": 21051,
+              "correct": 21051
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 20704,
+              "reported": 20704,
+              "correct": 20704
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 20234,
+              "reported": 20234,
+              "correct": 20234
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 21204,
+              "reported": 21204,
+              "correct": 21204
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 20083,
+              "reported": 20083,
+              "correct": 20083
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 20718,
+              "reported": 20718,
+              "correct": 20718
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 20953,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 21773,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        },
+        "gnc-prior": {
+          "encode": [
+            7.5728,
+            9744
+          ],
+          "decode": [
+            2.6999,
+            6492
+          ],
+          "coverage": [
+            3.2252,
+            6312
+          ],
+          "bytes": 84636,
+          "archive": "b94f22ea12de7e4d354e1f907f93afdfd6c49e2171ac408bf2cec91b26045e62",
+          "restored": "768cb035b0b3c02846b7cdaeec2e922dfe51034ccece9428c20daacc76d6aefe",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 21220,
+              "reported": 21026,
+              "correct": 21026
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 20675,
+              "reported": 20557,
+              "correct": 20557
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 20047,
+              "reported": 9125,
+              "correct": 9125
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 20973,
+              "reported": 9149,
+              "correct": 9149
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 20885,
+              "reported": 95,
+              "correct": 95
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 21051,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 20704,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 20234,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 21204,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 20083,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 20718,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 20953,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 21773,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        }
+      }
+    },
+    "root-1": {
+      "input": "cd4f9506ffd4a8fd2c86dc831d9cffdc761a7ab8c40d50ee13957594f272bfd1",
+      "records": 15,
+      "builds": {
+        "gnc-prior": {
+          "encode": [
+            8.7974,
+            10332
+          ],
+          "decode": [
+            2.9671,
+            6708
+          ],
+          "coverage": [
+            3.3366,
+            6464
+          ],
+          "bytes": 109018,
+          "archive": "b4ad87698ce8502a6b0bdb95f7aba0369aad9759dfcb3786f3b1614d53c38609",
+          "restored": "cd4f9506ffd4a8fd2c86dc831d9cffdc761a7ab8c40d50ee13957594f272bfd1",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 27713,
+              "reported": 27371,
+              "correct": 27371
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 27022,
+              "reported": 26825,
+              "correct": 26825
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 26047,
+              "reported": 11523,
+              "correct": 11523
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 26519,
+              "reported": 11994,
+              "correct": 11994
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 27063,
+              "reported": 131,
+              "correct": 131
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 26939,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 26496,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 27052,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 27615,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 27159,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 26273,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 26158,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 27650,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        },
+        "gnc": {
+          "encode": [
+            18.1784,
+            10668
+          ],
+          "decode": [
+            4.2369,
+            7192
+          ],
+          "coverage": [
+            22.115,
+            12136
+          ],
+          "bytes": 260165,
+          "archive": "a7432711029c3655cb54ebd213e9df729ee2dd81aca9d2c34cb52bb4a2604844",
+          "restored": "cd4f9506ffd4a8fd2c86dc831d9cffdc761a7ab8c40d50ee13957594f272bfd1",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 27713,
+              "reported": 27371,
+              "correct": 27371
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 27022,
+              "reported": 26825,
+              "correct": 26825
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 26047,
+              "reported": 24488,
+              "correct": 24488
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 26519,
+              "reported": 24852,
+              "correct": 24852
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 27063,
+              "reported": 27063,
+              "correct": 27063
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 26939,
+              "reported": 26939,
+              "correct": 26939
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 26496,
+              "reported": 26496,
+              "correct": 26496
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 27052,
+              "reported": 27052,
+              "correct": 27052
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 27615,
+              "reported": 27615,
+              "correct": 27615
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 27159,
+              "reported": 27159,
+              "correct": 27159
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 26273,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 26158,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 27650,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        }
+      }
+    },
+    "root-2": {
+      "input": "83198d03edc6e76fab537931b3e798e275e6d7080344f298b73c8775a964a54c",
+      "records": 15,
+      "builds": {
+        "gnc": {
+          "encode": [
+            29.0738,
+            14476
+          ],
+          "decode": [
+            5.648,
+            7728
+          ],
+          "coverage": [
+            41.8579,
+            18652
+          ],
+          "bytes": 468559,
+          "archive": "82cca4ffe0893682501d0a1bed76f4d9ef867bab462815e8c15aa2392c9639e9",
+          "restored": "83198d03edc6e76fab537931b3e798e275e6d7080344f298b73c8775a964a54c",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 39831,
+              "reported": 39527,
+              "correct": 39527
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 39264,
+              "reported": 39045,
+              "correct": 39045
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 39572,
+              "reported": 34837,
+              "correct": 34837
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 39722,
+              "reported": 35211,
+              "correct": 35211
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 39211,
+              "reported": 39211,
+              "correct": 39211
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 38999,
+              "reported": 38999,
+              "correct": 38999
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 39352,
+              "reported": 39352,
+              "correct": 39352
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 39142,
+              "reported": 39142,
+              "correct": 39142
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 38671,
+              "reported": 38671,
+              "correct": 38671
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 39173,
+              "reported": 39173,
+              "correct": 39173
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 39913,
+              "reported": 39913,
+              "correct": 39913
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 39411,
+              "reported": 39411,
+              "correct": 39411
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 40221,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        },
+        "gnc-prior": {
+          "encode": [
+            11.6445,
+            11588
+          ],
+          "decode": [
+            3.5464,
+            7248
+          ],
+          "coverage": [
+            4.7642,
+            6644
+          ],
+          "bytes": 159539,
+          "archive": "58ca2029359eff7a8da66093c15d79e60d2c85ac5fdba7c1fa6825b3e284302c",
+          "restored": "83198d03edc6e76fab537931b3e798e275e6d7080344f298b73c8775a964a54c",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 39831,
+              "reported": 39527,
+              "correct": 39527
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 39264,
+              "reported": 39045,
+              "correct": 39045
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 39572,
+              "reported": 17633,
+              "correct": 17633
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 39722,
+              "reported": 18480,
+              "correct": 18480
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 39211,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 38999,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 39352,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 39142,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 38671,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 39173,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 39913,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 39411,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 40221,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        }
+      }
+    },
+    "root-3": {
+      "input": "32074b2b3c678420ba421bffbb448599d4fc8fa4b7e415ba5ad5ba0035e4f723",
+      "records": 15,
+      "builds": {
+        "gnc-prior": {
+          "encode": [
+            13.5574,
+            12236
+          ],
+          "decode": [
+            3.3418,
+            7384
+          ],
+          "coverage": [
+            5.2266,
+            6660
+          ],
+          "bytes": 174851,
+          "archive": "b2732d2447b100009825840b3a91a89b44c38b320bf40226acb68dce7548e29b",
+          "restored": "32074b2b3c678420ba421bffbb448599d4fc8fa4b7e415ba5ad5ba0035e4f723",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 43612,
+              "reported": 43331,
+              "correct": 43331
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 43707,
+              "reported": 43433,
+              "correct": 43433
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 42787,
+              "reported": 20078,
+              "correct": 20078
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 42860,
+              "reported": 19829,
+              "correct": 19829
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 43728,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 42664,
+              "reported": 80,
+              "correct": 80
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 42825,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 43150,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 42685,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 43160,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 43084,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 43588,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 43714,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        },
+        "gnc": {
+          "encode": [
+            32.202,
+            14844
+          ],
+          "decode": [
+            7.9813,
+            8012
+          ],
+          "coverage": [
+            42.2042,
+            18564
+          ],
+          "bytes": 515678,
+          "archive": "c91348f8679bbdbaa05d2fba8eb9121bdf8efeb81b482a08bbacf509d9fb8333",
+          "restored": "32074b2b3c678420ba421bffbb448599d4fc8fa4b7e415ba5ad5ba0035e4f723",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 43612,
+              "reported": 43331,
+              "correct": 43331
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 43707,
+              "reported": 43433,
+              "correct": 43433
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 42787,
+              "reported": 38852,
+              "correct": 38852
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 42860,
+              "reported": 40246,
+              "correct": 40246
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 43728,
+              "reported": 43728,
+              "correct": 43728
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 42664,
+              "reported": 42490,
+              "correct": 42490
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 42825,
+              "reported": 42825,
+              "correct": 42825
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 43150,
+              "reported": 43150,
+              "correct": 43150
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 42685,
+              "reported": 42685,
+              "correct": 42685
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 43160,
+              "reported": 43160,
+              "correct": 43160
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 43084,
+              "reported": 43084,
+              "correct": 43084
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 43588,
+              "reported": 43588,
+              "correct": 43588
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 43714,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        }
+      }
+    },
+    "root-4": {
+      "input": "31943efd0fcbc58a4bca3b66058a7261dcb28894f4b22a624113059ec39a5d62",
+      "records": 15,
+      "builds": {
+        "gnc": {
+          "encode": [
+            14.6187,
+            9664
+          ],
+          "decode": [
+            3.5579,
+            6524
+          ],
+          "coverage": [
+            14.0951,
+            10228
+          ],
+          "bytes": 184682,
+          "archive": "02105037c1864234b9a8b8116574d992a9ebdc59134d3b6ddb5c8be5cadec939",
+          "restored": "31943efd0fcbc58a4bca3b66058a7261dcb28894f4b22a624113059ec39a5d62",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 19458,
+              "reported": 19379,
+              "correct": 19379
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 19579,
+              "reported": 19419,
+              "correct": 19419
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 18965,
+              "reported": 17090,
+              "correct": 17090
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 19043,
+              "reported": 17474,
+              "correct": 17474
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 19325,
+              "reported": 19325,
+              "correct": 19325
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 18737,
+              "reported": 18737,
+              "correct": 18737
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 19124,
+              "reported": 19124,
+              "correct": 19124
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 19474,
+              "reported": 19474,
+              "correct": 19474
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 19386,
+              "reported": 19386,
+              "correct": 19386
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 18885,
+              "reported": 18885,
+              "correct": 18885
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 19128,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 19727,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 20185,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        },
+        "gnc-prior": {
+          "encode": [
+            7.1087,
+            9684
+          ],
+          "decode": [
+            2.5749,
+            6324
+          ],
+          "coverage": [
+            2.751,
+            6092
+          ],
+          "bytes": 78253,
+          "archive": "afc5bd92ce674ecc87031f7fdd1e1b165eb11412887abc1034bf9dbac7d73d47",
+          "restored": "31943efd0fcbc58a4bca3b66058a7261dcb28894f4b22a624113059ec39a5d62",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 19458,
+              "reported": 19379,
+              "correct": 19379
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 19579,
+              "reported": 19419,
+              "correct": 19419
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 18965,
+              "reported": 8720,
+              "correct": 8720
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 19043,
+              "reported": 7880,
+              "correct": 7880
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 19325,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 18737,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 19124,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 19474,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 19386,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 18885,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 19128,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 19727,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 20185,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        }
+      }
+    },
+    "root-5": {
+      "input": "4fc8f159928614518bb62e62b7d737a1d432533d66ff14cea02fb04896aeced3",
+      "records": 15,
+      "builds": {
+        "gnc-prior": {
+          "encode": [
+            11.5532,
+            11436
+          ],
+          "decode": [
+            3.0992,
+            7192
+          ],
+          "coverage": [
+            4.4116,
+            6360
+          ],
+          "bytes": 154972,
+          "archive": "42c91d878f1abc32342f3c2b8afd27fd534786531c2a1e12e8f229bf8d79e622",
+          "restored": "4fc8f159928614518bb62e62b7d737a1d432533d66ff14cea02fb04896aeced3",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 38576,
+              "reported": 38386,
+              "correct": 38386
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 37188,
+              "reported": 37038,
+              "correct": 37038
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 37786,
+              "reported": 17427,
+              "correct": 17427
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 38641,
+              "reported": 18371,
+              "correct": 18371
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 37820,
+              "reported": 115,
+              "correct": 115
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 37911,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 38712,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 37912,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 38623,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 38073,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 38030,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 37753,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 38951,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        },
+        "gnc": {
+          "encode": [
+            29.0811,
+            14140
+          ],
+          "decode": [
+            5.4394,
+            7564
+          ],
+          "coverage": [
+            38.655,
+            18660
+          ],
+          "bytes": 455467,
+          "archive": "8d72d4a4de6d704693de56283fca5c5c78fd166e997dbf1aa256420269ceb8b1",
+          "restored": "4fc8f159928614518bb62e62b7d737a1d432533d66ff14cea02fb04896aeced3",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 38576,
+              "reported": 38386,
+              "correct": 38386
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 37188,
+              "reported": 37038,
+              "correct": 37038
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 37786,
+              "reported": 34157,
+              "correct": 34157
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 38641,
+              "reported": 34926,
+              "correct": 34926
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 37820,
+              "reported": 37820,
+              "correct": 37820
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 37911,
+              "reported": 37911,
+              "correct": 37911
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 38712,
+              "reported": 38712,
+              "correct": 38712
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 37912,
+              "reported": 37912,
+              "correct": 37912
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 38623,
+              "reported": 38623,
+              "correct": 38623
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 38073,
+              "reported": 38073,
+              "correct": 38073
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 38030,
+              "reported": 38030,
+              "correct": 38030
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 37753,
+              "reported": 37753,
+              "correct": 37753
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 38951,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        }
+      }
+    },
+    "root-6": {
+      "input": "8e09060984dbf8bddf270b3756b5437450f5c6320e00323d2d63e36fdc5a247a",
+      "records": 15,
+      "builds": {
+        "gnc": {
+          "encode": [
+            23.3626,
+            12548
+          ],
+          "decode": [
+            5.473,
+            7780
+          ],
+          "coverage": [
+            27.0332,
+            14720
+          ],
+          "bytes": 355545,
+          "archive": "3ac1a04aca7f857265299e9bed06ffadc15d4d810e90f7b84ab9fa869fa77587",
+          "restored": "8e09060984dbf8bddf270b3756b5437450f5c6320e00323d2d63e36fdc5a247a",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 36837,
+              "reported": 36501,
+              "correct": 36501
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 36746,
+              "reported": 36533,
+              "correct": 36533
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 37079,
+              "reported": 33919,
+              "correct": 33919
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 37294,
+              "reported": 34071,
+              "correct": 34071
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 36141,
+              "reported": 36141,
+              "correct": 36141
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 36849,
+              "reported": 36849,
+              "correct": 36849
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 37241,
+              "reported": 37241,
+              "correct": 37241
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 36781,
+              "reported": 36781,
+              "correct": 36781
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 37303,
+              "reported": 37303,
+              "correct": 37303
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 36882,
+              "reported": 36882,
+              "correct": 36882
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 36691,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 36921,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 37625,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        },
+        "gnc-prior": {
+          "encode": [
+            12.7775,
+            11352
+          ],
+          "decode": [
+            3.4156,
+            6952
+          ],
+          "coverage": [
+            4.3504,
+            6436
+          ],
+          "bytes": 148685,
+          "archive": "132ab0a40d589899be9103e793bad4ea5c35f408a1523e5e21621a3345622f1b",
+          "restored": "8e09060984dbf8bddf270b3756b5437450f5c6320e00323d2d63e36fdc5a247a",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 36837,
+              "reported": 36501,
+              "correct": 36501
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 36746,
+              "reported": 36533,
+              "correct": 36533
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 37079,
+              "reported": 17781,
+              "correct": 17781
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 37294,
+              "reported": 15320,
+              "correct": 15320
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 36141,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 36849,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 37241,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 36781,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 37303,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 36882,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 36691,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 36921,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 37625,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        }
+      }
+    },
+    "root-7": {
+      "input": "53c805400b9eda0e40c66b3ba4a3b8da8faf7fbce8b294974bec9b469b9bc3b3",
+      "records": 15,
+      "builds": {
+        "gnc-prior": {
+          "encode": [
+            11.3387,
+            10860
+          ],
+          "decode": [
+            2.7536,
+            7040
+          ],
+          "coverage": [
+            3.7554,
+            6500
+          ],
+          "bytes": 122255,
+          "archive": "c50bafcd2a9873f84dbbfc097ae5a20ca697dfed878ec743cb6a1e96466fe010",
+          "restored": "53c805400b9eda0e40c66b3ba4a3b8da8faf7fbce8b294974bec9b469b9bc3b3",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 29572,
+              "reported": 29396,
+              "correct": 29396
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 30099,
+              "reported": 29998,
+              "correct": 29998
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 29157,
+              "reported": 14219,
+              "correct": 14219
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 29898,
+              "reported": 14457,
+              "correct": 14457
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 29963,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 30188,
+              "reported": 109,
+              "correct": 109
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 29724,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 30343,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 30040,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 29288,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 29846,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 29756,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 30783,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        },
+        "gnc": {
+          "encode": [
+            22.1575,
+            11560
+          ],
+          "decode": [
+            4.7525,
+            7376
+          ],
+          "coverage": [
+            26.5248,
+            12796
+          ],
+          "bytes": 307365,
+          "archive": "94be5d134a62838b4363a7d8e91d6fb7d1743d25f181c6a49a76102572838ff0",
+          "restored": "53c805400b9eda0e40c66b3ba4a3b8da8faf7fbce8b294974bec9b469b9bc3b3",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 29572,
+              "reported": 29396,
+              "correct": 29396
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 30099,
+              "reported": 29998,
+              "correct": 29998
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 29157,
+              "reported": 26506,
+              "correct": 26506
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 29898,
+              "reported": 28097,
+              "correct": 28097
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 29963,
+              "reported": 29963,
+              "correct": 29963
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 30188,
+              "reported": 30188,
+              "correct": 30188
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 29724,
+              "reported": 29724,
+              "correct": 29724
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 30343,
+              "reported": 30343,
+              "correct": 30343
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 30040,
+              "reported": 30040,
+              "correct": 30040
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 29288,
+              "reported": 29288,
+              "correct": 29288
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 29846,
+              "reported": 29846,
+              "correct": 29846
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 29756,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 30783,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        }
+      }
+    },
+    "root-8": {
+      "input": "6cf5ae95c556f1904101c198847dc4c59e30e93a7675ddda687d690ef9c8219c",
+      "records": 15,
+      "builds": {
+        "gnc": {
+          "encode": [
+            25.4067,
+            13000
+          ],
+          "decode": [
+            5.2931,
+            7852
+          ],
+          "coverage": [
+            30.1985,
+            15200
+          ],
+          "bytes": 394525,
+          "archive": "9338ebe3a2dbbd0c96f519df4b9598a3f5fad1f0f2a6f16758d3b474831e9bd9",
+          "restored": "6cf5ae95c556f1904101c198847dc4c59e30e93a7675ddda687d690ef9c8219c",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 40445,
+              "reported": 40208,
+              "correct": 40208
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 40663,
+              "reported": 40337,
+              "correct": 40337
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 41364,
+              "reported": 38493,
+              "correct": 38493
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 41099,
+              "reported": 37628,
+              "correct": 37628
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 41744,
+              "reported": 41744,
+              "correct": 41744
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 40467,
+              "reported": 40467,
+              "correct": 40467
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 41110,
+              "reported": 41110,
+              "correct": 41110
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 41009,
+              "reported": 41009,
+              "correct": 41009
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 41256,
+              "reported": 41256,
+              "correct": 41256
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 40888,
+              "reported": 40888,
+              "correct": 40888
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 40843,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 41569,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 42032,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        },
+        "gnc-prior": {
+          "encode": [
+            13.7262,
+            11620
+          ],
+          "decode": [
+            3.2809,
+            7332
+          ],
+          "coverage": [
+            4.6315,
+            6700
+          ],
+          "bytes": 165968,
+          "archive": "6b50942187ed85fe4f79ee2b16d1897e85619b722593833590e7e67cf33f43e6",
+          "restored": "6cf5ae95c556f1904101c198847dc4c59e30e93a7675ddda687d690ef9c8219c",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 40445,
+              "reported": 40208,
+              "correct": 40208
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 40663,
+              "reported": 40337,
+              "correct": 40337
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 41364,
+              "reported": 18130,
+              "correct": 18130
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 41099,
+              "reported": 18352,
+              "correct": 18352
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 41744,
+              "reported": 345,
+              "correct": 345
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 40467,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 41110,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 41009,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 41256,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 40888,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 40843,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 41569,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 42032,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        }
+      }
+    },
+    "root-9": {
+      "input": "861562182b1de06864fe22cd52d78b2185f3bbb3d30a0e2884f21261dc169e31",
+      "records": 15,
+      "builds": {
+        "gnc-prior": {
+          "encode": [
+            12.0312,
+            11684
+          ],
+          "decode": [
+            4.0508,
+            7524
+          ],
+          "coverage": [
+            4.2802,
+            6484
+          ],
+          "bytes": 169543,
+          "archive": "378a1aa1a43e14bfe200e4851f1561520c4caaea26ec0663bc1746a93bd2e629",
+          "restored": "861562182b1de06864fe22cd52d78b2185f3bbb3d30a0e2884f21261dc169e31",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 41988,
+              "reported": 41489,
+              "correct": 41489
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 42055,
+              "reported": 41768,
+              "correct": 41768
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 41600,
+              "reported": 20211,
+              "correct": 20211
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 41694,
+              "reported": 18977,
+              "correct": 18977
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 41686,
+              "reported": 124,
+              "correct": 124
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 42181,
+              "reported": 120,
+              "correct": 120
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 41164,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 41862,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 42494,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 41438,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 42166,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 42285,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 42640,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        },
+        "gnc": {
+          "encode": [
+            30.8025,
+            13908
+          ],
+          "decode": [
+            5.9409,
+            8056
+          ],
+          "coverage": [
+            38.5376,
+            18692
+          ],
+          "bytes": 430715,
+          "archive": "8cafa9e9a7fbfd0dcdfc45c306a02252ec152e23b07b3acfc5297efd75ea552a",
+          "restored": "861562182b1de06864fe22cd52d78b2185f3bbb3d30a0e2884f21261dc169e31",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 41988,
+              "reported": 41489,
+              "correct": 41489
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 42055,
+              "reported": 41768,
+              "correct": 41768
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 41600,
+              "reported": 37436,
+              "correct": 37436
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 41694,
+              "reported": 39381,
+              "correct": 39381
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 41686,
+              "reported": 41686,
+              "correct": 41686
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 42181,
+              "reported": 42181,
+              "correct": 42181
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 41164,
+              "reported": 41164,
+              "correct": 41164
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 41862,
+              "reported": 41862,
+              "correct": 41862
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 42494,
+              "reported": 42494,
+              "correct": 42494
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 41438,
+              "reported": 41438,
+              "correct": 41438
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 42166,
+              "reported": 42166,
+              "correct": 42166
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 42285,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 42640,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        }
+      }
+    },
+    "root-10": {
+      "input": "7b30b28f756258a083677030e4a48dd1791082bc3421bfeb7f63af332dbebb61",
+      "records": 15,
+      "builds": {
+        "gnc": {
+          "encode": [
+            17.5284,
+            10264
+          ],
+          "decode": [
+            4.4051,
+            7000
+          ],
+          "coverage": [
+            22.1663,
+            12312
+          ],
+          "bytes": 265430,
+          "archive": "8400ee534d5c694d94c96c5c0be4b66de928ee16287c8ac1e941e56541ee5079",
+          "restored": "7b30b28f756258a083677030e4a48dd1791082bc3421bfeb7f63af332dbebb61",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 22882,
+              "reported": 22747,
+              "correct": 22747
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 22074,
+              "reported": 21937,
+              "correct": 21937
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 22394,
+              "reported": 20983,
+              "correct": 20983
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 22475,
+              "reported": 21012,
+              "correct": 21012
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 22250,
+              "reported": 22250,
+              "correct": 22250
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 21985,
+              "reported": 21985,
+              "correct": 21985
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 22172,
+              "reported": 22172,
+              "correct": 22172
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 21896,
+              "reported": 21896,
+              "correct": 21896
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 22120,
+              "reported": 22120,
+              "correct": 22120
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 22550,
+              "reported": 22550,
+              "correct": 22550
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 21638,
+              "reported": 21638,
+              "correct": 21638
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 21651,
+              "reported": 21651,
+              "correct": 21651
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 22890,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        },
+        "gnc-prior": {
+          "encode": [
+            7.7285,
+            9948
+          ],
+          "decode": [
+            2.5757,
+            6528
+          ],
+          "coverage": [
+            3.3234,
+            6180
+          ],
+          "bytes": 90097,
+          "archive": "726f5fb70f28c45c5d5828107d08f9df0ecc47450265a74436eca3b9555fcf51",
+          "restored": "7b30b28f756258a083677030e4a48dd1791082bc3421bfeb7f63af332dbebb61",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 22882,
+              "reported": 22747,
+              "correct": 22747
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 22074,
+              "reported": 21937,
+              "correct": 21937
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 22394,
+              "reported": 9757,
+              "correct": 9757
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 22475,
+              "reported": 9619,
+              "correct": 9619
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 22250,
+              "reported": 149,
+              "correct": 149
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 21985,
+              "reported": 125,
+              "correct": 125
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 22172,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 21896,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 22120,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 22550,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 21638,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 21651,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 22890,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        }
+      }
+    },
+    "root-11": {
+      "input": "9d0eaf4acc099e1636374f8ba1b5388f6fb877d3c30a2c00535575355a560744",
+      "records": 15,
+      "builds": {
+        "gnc-prior": {
+          "encode": [
+            7.3129,
+            9800
+          ],
+          "decode": [
+            2.5781,
+            6360
+          ],
+          "coverage": [
+            2.9389,
+            6108
+          ],
+          "bytes": 81296,
+          "archive": "71a663d3f56a3575d7b10874b7ea3d13bae5e260e1cb494a90674b44f976b495",
+          "restored": "9d0eaf4acc099e1636374f8ba1b5388f6fb877d3c30a2c00535575355a560744",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 20815,
+              "reported": 20643,
+              "correct": 20643
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 19819,
+              "reported": 19630,
+              "correct": 19630
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 19232,
+              "reported": 10572,
+              "correct": 10572
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 20446,
+              "reported": 8499,
+              "correct": 8499
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 19724,
+              "reported": 138,
+              "correct": 138
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 19555,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 19890,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 19419,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 20775,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 20533,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 19296,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 20359,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 21072,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        },
+        "gnc": {
+          "encode": [
+            12.486,
+            9584
+          ],
+          "decode": [
+            2.9771,
+            6800
+          ],
+          "coverage": [
+            12.6503,
+            9592
+          ],
+          "bytes": 162199,
+          "archive": "a092fecd6a8fa277788439bfd426d2ce3675608aa3af3415ad282b35060dd8d2",
+          "restored": "9d0eaf4acc099e1636374f8ba1b5388f6fb877d3c30a2c00535575355a560744",
+          "rows": [
+            {
+              "group": "5",
+              "strand": 1,
+              "expected": 20815,
+              "reported": 20643,
+              "correct": 20643
+            },
+            {
+              "group": "5",
+              "strand": -1,
+              "expected": 19819,
+              "reported": 19630,
+              "correct": 19630
+            },
+            {
+              "group": "12",
+              "strand": 1,
+              "expected": 19232,
+              "reported": 17262,
+              "correct": 17262
+            },
+            {
+              "group": "12",
+              "strand": -1,
+              "expected": 20446,
+              "reported": 18704,
+              "correct": 18704
+            },
+            {
+              "group": "20",
+              "strand": 1,
+              "expected": 19724,
+              "reported": 19085,
+              "correct": 19085
+            },
+            {
+              "group": "20",
+              "strand": -1,
+              "expected": 19555,
+              "reported": 19555,
+              "correct": 19555
+            },
+            {
+              "group": "25",
+              "strand": 1,
+              "expected": 19890,
+              "reported": 19890,
+              "correct": 19890
+            },
+            {
+              "group": "25",
+              "strand": -1,
+              "expected": 19419,
+              "reported": 19419,
+              "correct": 19419
+            },
+            {
+              "group": "30",
+              "strand": 1,
+              "expected": 20775,
+              "reported": 20775,
+              "correct": 20775
+            },
+            {
+              "group": "30",
+              "strand": -1,
+              "expected": 20533,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": 1,
+              "expected": 19296,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "35",
+              "strand": -1,
+              "expected": 20359,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "indel25",
+              "strand": 1,
+              "expected": 21072,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "unrelated",
+              "strand": 1,
+              "expected": 0,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        }
+      }
+    },
+    "armadillo": {
+      "input": "1c0dc7f63a37967706391a31e3217ad436c808e07589893413a2e541dcd9a921",
+      "records": 80,
+      "builds": {
+        "gnc-prior": {
+          "encode": [
+            18.5211,
+            11756
+          ],
+          "decode": [
+            4.03,
+            7888
+          ],
+          "coverage": [
+            23.9631,
+            10236
+          ],
+          "bytes": 219669,
+          "archive": "657544d5557aaad9411a715377bf20403abaa0131f538d65682505aaa784d2b2",
+          "restored": "1c0dc7f63a37967706391a31e3217ad436c808e07589893413a2e541dcd9a921",
+          "rows": [
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12961,
+              "reported": 8164,
+              "correct": 8154
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13432,
+              "reported": 8335,
+              "correct": 8330
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8598,
+              "correct": 8594
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8631,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 9585,
+              "reported": 6277,
+              "correct": 6255
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 5433,
+              "reported": 2298,
+              "correct": 2283
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13530,
+              "reported": 8520,
+              "correct": 8519
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13511,
+              "reported": 8519,
+              "correct": 8515
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13442,
+              "reported": 8597,
+              "correct": 8593
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12362,
+              "reported": 7912,
+              "correct": 7900
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13532,
+              "reported": 8673,
+              "correct": 8669
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8631,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8631,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13479,
+              "reported": 8650,
+              "correct": 8646
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13532,
+              "reported": 8593,
+              "correct": 8589
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 9104,
+              "reported": 5705,
+              "correct": 5693
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13535,
+              "reported": 8675,
+              "correct": 8671
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12681,
+              "reported": 8189,
+              "correct": 8179
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13519,
+              "reported": 8595,
+              "correct": 8590
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13245,
+              "reported": 8511,
+              "correct": 8507
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12901,
+              "reported": 7920,
+              "correct": 7912
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13536,
+              "reported": 8631,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8704,
+              "correct": 8700
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12942,
+              "reported": 8429,
+              "correct": 8423
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13507,
+              "reported": 8624,
+              "correct": 8621
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 11917,
+              "reported": 7774,
+              "correct": 7761
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8624,
+              "correct": 8621
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13519,
+              "reported": 8595,
+              "correct": 8590
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8631,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13509,
+              "reported": 8631,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13117,
+              "reported": 8522,
+              "correct": 8513
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13433,
+              "reported": 8439,
+              "correct": 8432
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8631,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8631,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13519,
+              "reported": 8629,
+              "correct": 8624
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13450,
+              "reported": 8618,
+              "correct": 8614
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 8631,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12960,
+              "reported": 8291,
+              "correct": 8278
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13536,
+              "reported": 8624,
+              "correct": 8621
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 8675,
+              "correct": 8671
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 11107,
+              "reported": 6612,
+              "correct": 6586
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13532,
+              "reported": 8673,
+              "correct": 8669
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8624,
+              "correct": 8621
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 8624,
+              "correct": 8621
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12896,
+              "reported": 7998,
+              "correct": 7987
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13487,
+              "reported": 8631,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13532,
+              "reported": 8675,
+              "correct": 8671
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 8631,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8631,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13532,
+              "reported": 8673,
+              "correct": 8669
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8593,
+              "correct": 8589
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8631,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13521,
+              "reported": 8669,
+              "correct": 8665
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13508,
+              "reported": 8667,
+              "correct": 8662
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 3810,
+              "reported": 2272,
+              "correct": 2263
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13307,
+              "reported": 8607,
+              "correct": 8603
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 11646,
+              "reported": 7389,
+              "correct": 7374
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13529,
+              "reported": 8657,
+              "correct": 8653
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12889,
+              "reported": 8137,
+              "correct": 8129
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 8631,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13536,
+              "reported": 8624,
+              "correct": 8621
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13246,
+              "reported": 8388,
+              "correct": 8374
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13497,
+              "reported": 8254,
+              "correct": 8250
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13532,
+              "reported": 8669,
+              "correct": 8664
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13364,
+              "reported": 8447,
+              "correct": 8434
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 9011,
+              "reported": 6425,
+              "correct": 6416
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 11246,
+              "reported": 7412,
+              "correct": 7404
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13052,
+              "reported": 8255,
+              "correct": 8248
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12917,
+              "reported": 8183,
+              "correct": 8171
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13404,
+              "reported": 8571,
+              "correct": 8567
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 8622,
+              "correct": 8618
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 13292,
+              "correct": 13284
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13493,
+              "reported": 8541,
+              "correct": 8532
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8639,
+              "correct": 8634
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 8638,
+              "correct": 8629
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8630,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 8622,
+              "correct": 8618
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 8630,
+              "correct": 8627
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13535,
+              "reported": 8692,
+              "correct": 8686
+            }
+          ]
+        },
+        "gnc": {
+          "encode": [
+            17.0092,
+            11976
+          ],
+          "decode": [
+            4.2781,
+            7960
+          ],
+          "coverage": [
+            26.2598,
+            10432
+          ],
+          "bytes": 227602,
+          "archive": "dcfb58651aa598fd1349ff0a954c21ed4fab1f6afede55c7eb8c67a57f590abe",
+          "restored": "1c0dc7f63a37967706391a31e3217ad436c808e07589893413a2e541dcd9a921",
+          "rows": [
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12961,
+              "reported": 8948,
+              "correct": 8921
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13432,
+              "reported": 9119,
+              "correct": 9098
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9366,
+              "correct": 9359
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9399,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 9585,
+              "reported": 6680,
+              "correct": 6651
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 5433,
+              "reported": 2607,
+              "correct": 2526
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13530,
+              "reported": 9304,
+              "correct": 9287
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13511,
+              "reported": 9303,
+              "correct": 9283
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13442,
+              "reported": 9365,
+              "correct": 9358
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12362,
+              "reported": 8628,
+              "correct": 8613
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13532,
+              "reported": 9441,
+              "correct": 9434
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9399,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9399,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13479,
+              "reported": 9418,
+              "correct": 9411
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13532,
+              "reported": 9361,
+              "correct": 9354
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 9104,
+              "reported": 6183,
+              "correct": 6170
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13535,
+              "reported": 9443,
+              "correct": 9436
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12681,
+              "reported": 8905,
+              "correct": 8888
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13519,
+              "reported": 9363,
+              "correct": 9355
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13245,
+              "reported": 9279,
+              "correct": 9272
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12901,
+              "reported": 8630,
+              "correct": 8619
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13536,
+              "reported": 9399,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9472,
+              "correct": 9465
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12942,
+              "reported": 9197,
+              "correct": 9188
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13507,
+              "reported": 9377,
+              "correct": 9371
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 11917,
+              "reported": 8289,
+              "correct": 8270
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9377,
+              "correct": 9370
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13519,
+              "reported": 9363,
+              "correct": 9355
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9399,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13509,
+              "reported": 9399,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13117,
+              "reported": 9166,
+              "correct": 9154
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13433,
+              "reported": 9223,
+              "correct": 9200
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9399,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9399,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13519,
+              "reported": 9397,
+              "correct": 9389
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13450,
+              "reported": 9386,
+              "correct": 9379
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 9399,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12960,
+              "reported": 9041,
+              "correct": 9025
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13536,
+              "reported": 9377,
+              "correct": 9370
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 9443,
+              "correct": 9436
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 11107,
+              "reported": 7301,
+              "correct": 7273
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13532,
+              "reported": 9441,
+              "correct": 9434
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9377,
+              "correct": 9370
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 9377,
+              "correct": 9370
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12896,
+              "reported": 8764,
+              "correct": 8749
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13487,
+              "reported": 9399,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13532,
+              "reported": 9443,
+              "correct": 9436
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 9399,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9399,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13532,
+              "reported": 9441,
+              "correct": 9434
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9361,
+              "correct": 9354
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9399,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13521,
+              "reported": 9437,
+              "correct": 9430
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13508,
+              "reported": 9435,
+              "correct": 9427
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 3810,
+              "reported": 2366,
+              "correct": 2353
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13307,
+              "reported": 9375,
+              "correct": 9368
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 11646,
+              "reported": 7933,
+              "correct": 7915
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13529,
+              "reported": 9425,
+              "correct": 9418
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12889,
+              "reported": 8878,
+              "correct": 8854
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 9399,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13536,
+              "reported": 9377,
+              "correct": 9370
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13246,
+              "reported": 9156,
+              "correct": 9139
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13497,
+              "reported": 9038,
+              "correct": 9018
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13532,
+              "reported": 9437,
+              "correct": 9429
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13364,
+              "reported": 9231,
+              "correct": 9202
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 9011,
+              "reported": 6908,
+              "correct": 6899
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 11246,
+              "reported": 7952,
+              "correct": 7925
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13052,
+              "reported": 9039,
+              "correct": 9016
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 12917,
+              "reported": 8951,
+              "correct": 8936
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13404,
+              "reported": 9323,
+              "correct": 9316
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 9374,
+              "correct": 9367
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 13292,
+              "correct": 13284
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13493,
+              "reported": 9302,
+              "correct": 9277
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9407,
+              "correct": 9399
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 9406,
+              "correct": 9394
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9383,
+              "correct": 9377
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13533,
+              "reported": 9374,
+              "correct": 9367
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13534,
+              "reported": 9398,
+              "correct": 9392
+            },
+            {
+              "group": "armadillo",
+              "strand": 1,
+              "expected": 13535,
+              "reported": 9460,
+              "correct": 9451
+            }
+          ]
+        }
+      },
+      "original": "957cf99302cdd7862bd40825414a0b4045f63545b4c2c12a8d40de05eb619dfd"
+    },
+    "lichen": {
+      "input": "79096f8a644d083e8380a4720756420be66603fc6e716aa0d01ac3821a31fea4",
+      "records": 159,
+      "builds": {
+        "gnc-prior": {
+          "encode": [
+            5.2243,
+            8364
+          ],
+          "decode": [
+            1.6772,
+            6608
+          ],
+          "coverage": [
+            4.2638,
+            6188
+          ],
+          "bytes": 36854,
+          "archive": "8947813fc8d25f789b0f074eb8b5e3009bc027b5ebbf11716f020adc4fcb802b",
+          "restored": "79096f8a644d083e8380a4720756420be66603fc6e716aa0d01ac3821a31fea4",
+          "rows": [
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1092,
+              "reported": 687,
+              "correct": 687
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1100,
+              "reported": 687,
+              "correct": 687
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1102,
+              "reported": 689,
+              "correct": 689
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1116,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 710,
+              "correct": 710
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1115,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 705,
+              "correct": 705
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 705,
+              "correct": 705
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 705,
+              "correct": 705
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 705,
+              "correct": 705
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 705,
+              "correct": 705
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1118,
+              "reported": 707,
+              "correct": 707
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 759,
+              "reported": 519,
+              "correct": 519
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 760,
+              "reported": 519,
+              "correct": 519
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 712,
+              "correct": 712
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 696,
+              "correct": 692
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1115,
+              "reported": 696,
+              "correct": 692
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 665,
+              "correct": 665
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 665,
+              "correct": 665
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 897,
+              "reported": 574,
+              "correct": 574
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1115,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1114,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1115,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 963,
+              "reported": 560,
+              "correct": 560
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 713,
+              "correct": 713
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1122,
+              "reported": 714,
+              "correct": 709
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1122,
+              "reported": 714,
+              "correct": 709
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 975,
+              "reported": 661,
+              "correct": 661
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 990,
+              "reported": 659,
+              "correct": 659
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1028,
+              "reported": 667,
+              "correct": 667
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1010,
+              "reported": 660,
+              "correct": 660
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 984,
+              "reported": 656,
+              "correct": 656
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1121,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 710,
+              "correct": 710
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 710,
+              "correct": 710
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1116,
+              "reported": 710,
+              "correct": 710
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 710,
+              "correct": 710
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 713,
+              "correct": 713
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 713,
+              "correct": 713
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 710,
+              "correct": 710
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 970,
+              "reported": 560,
+              "correct": 560
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 874,
+              "reported": 503,
+              "correct": 503
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 944,
+              "reported": 559,
+              "correct": 559
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 944,
+              "reported": 559,
+              "correct": 559
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 944,
+              "reported": 559,
+              "correct": 559
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 944,
+              "reported": 559,
+              "correct": 559
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 944,
+              "reported": 559,
+              "correct": 559
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 939,
+              "reported": 498,
+              "correct": 496
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 886,
+              "reported": 559,
+              "correct": 559
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 918,
+              "reported": 520,
+              "correct": 520
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 696,
+              "correct": 691
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 696,
+              "correct": 696
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 696,
+              "correct": 696
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 713,
+              "correct": 712
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 713,
+              "correct": 712
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 713,
+              "correct": 712
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1095,
+              "reported": 631,
+              "correct": 631
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 939,
+              "reported": 442,
+              "correct": 442
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1122,
+              "reported": 699,
+              "correct": 695
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1122,
+              "reported": 699,
+              "correct": 695
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 699,
+              "correct": 698
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 699,
+              "correct": 698
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1122,
+              "reported": 649,
+              "correct": 649
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1122,
+              "reported": 649,
+              "correct": 649
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1051,
+              "reported": 547,
+              "correct": 547
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 698,
+              "correct": 698
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1006,
+              "reported": 619,
+              "correct": 612
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 893,
+              "reported": 650,
+              "correct": 650
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 853,
+              "reported": 647,
+              "correct": 647
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 918,
+              "reported": 659,
+              "correct": 659
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 869,
+              "reported": 661,
+              "correct": 661
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 880,
+              "reported": 654,
+              "correct": 654
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 941,
+              "reported": 659,
+              "correct": 659
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 879,
+              "reported": 666,
+              "correct": 666
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 884,
+              "reported": 669,
+              "correct": 669
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 937,
+              "reported": 666,
+              "correct": 666
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 925,
+              "reported": 658,
+              "correct": 658
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 923,
+              "reported": 666,
+              "correct": 666
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 852,
+              "reported": 645,
+              "correct": 645
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1010,
+              "reported": 688,
+              "correct": 688
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 981,
+              "reported": 654,
+              "correct": 654
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 830,
+              "reported": 613,
+              "correct": 613
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 561,
+              "reported": 431,
+              "correct": 431
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 802,
+              "reported": 593,
+              "correct": 593
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 938,
+              "reported": 642,
+              "correct": 642
+            }
+          ]
+        },
+        "gnc": {
+          "encode": [
+            5.754,
+            8272
+          ],
+          "decode": [
+            1.9232,
+            6472
+          ],
+          "coverage": [
+            4.0346,
+            6084
+          ],
+          "bytes": 36854,
+          "archive": "8947813fc8d25f789b0f074eb8b5e3009bc027b5ebbf11716f020adc4fcb802b",
+          "restored": "79096f8a644d083e8380a4720756420be66603fc6e716aa0d01ac3821a31fea4",
+          "rows": [
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1092,
+              "reported": 687,
+              "correct": 687
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1100,
+              "reported": 687,
+              "correct": 687
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1102,
+              "reported": 689,
+              "correct": 689
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1116,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 710,
+              "correct": 710
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1115,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 705,
+              "correct": 705
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 705,
+              "correct": 705
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 705,
+              "correct": 705
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 705,
+              "correct": 705
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 705,
+              "correct": 705
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1118,
+              "reported": 707,
+              "correct": 707
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 716,
+              "correct": 716
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 759,
+              "reported": 519,
+              "correct": 519
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 760,
+              "reported": 519,
+              "correct": 519
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 712,
+              "correct": 712
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 696,
+              "correct": 692
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1115,
+              "reported": 696,
+              "correct": 692
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 665,
+              "correct": 665
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 665,
+              "correct": 665
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 897,
+              "reported": 574,
+              "correct": 574
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1115,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1114,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1115,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 963,
+              "reported": 560,
+              "correct": 560
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 713,
+              "correct": 713
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1122,
+              "reported": 714,
+              "correct": 709
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1122,
+              "reported": 714,
+              "correct": 709
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 975,
+              "reported": 661,
+              "correct": 661
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 990,
+              "reported": 659,
+              "correct": 659
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1028,
+              "reported": 667,
+              "correct": 667
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1010,
+              "reported": 660,
+              "correct": 660
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 984,
+              "reported": 656,
+              "correct": 656
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1121,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 710,
+              "correct": 710
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 710,
+              "correct": 710
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1116,
+              "reported": 710,
+              "correct": 710
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 710,
+              "correct": 710
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 713,
+              "correct": 713
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 713,
+              "correct": 713
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 710,
+              "correct": 710
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 715,
+              "correct": 715
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 970,
+              "reported": 560,
+              "correct": 560
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 874,
+              "reported": 503,
+              "correct": 503
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 944,
+              "reported": 559,
+              "correct": 559
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 944,
+              "reported": 559,
+              "correct": 559
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 944,
+              "reported": 559,
+              "correct": 559
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 944,
+              "reported": 559,
+              "correct": 559
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 944,
+              "reported": 559,
+              "correct": 559
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 939,
+              "reported": 498,
+              "correct": 496
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 886,
+              "reported": 559,
+              "correct": 559
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 918,
+              "reported": 520,
+              "correct": 520
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 696,
+              "correct": 691
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 696,
+              "correct": 696
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 696,
+              "correct": 696
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 713,
+              "correct": 712
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 713,
+              "correct": 712
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1124,
+              "reported": 713,
+              "correct": 712
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1095,
+              "reported": 631,
+              "correct": 631
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 939,
+              "reported": 442,
+              "correct": 442
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1122,
+              "reported": 699,
+              "correct": 695
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1122,
+              "reported": 699,
+              "correct": 695
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 699,
+              "correct": 698
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1123,
+              "reported": 699,
+              "correct": 698
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1122,
+              "reported": 649,
+              "correct": 649
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1122,
+              "reported": 649,
+              "correct": 649
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1051,
+              "reported": 547,
+              "correct": 547
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1125,
+              "reported": 698,
+              "correct": 698
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1006,
+              "reported": 619,
+              "correct": 612
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 893,
+              "reported": 650,
+              "correct": 650
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 853,
+              "reported": 647,
+              "correct": 647
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 918,
+              "reported": 659,
+              "correct": 659
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 869,
+              "reported": 661,
+              "correct": 661
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 880,
+              "reported": 654,
+              "correct": 654
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 941,
+              "reported": 659,
+              "correct": 659
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 879,
+              "reported": 666,
+              "correct": 666
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 884,
+              "reported": 669,
+              "correct": 669
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 937,
+              "reported": 666,
+              "correct": 666
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 925,
+              "reported": 658,
+              "correct": 658
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 923,
+              "reported": 666,
+              "correct": 666
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 852,
+              "reported": 645,
+              "correct": 645
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 1010,
+              "reported": 688,
+              "correct": 688
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 981,
+              "reported": 654,
+              "correct": 654
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 830,
+              "reported": 613,
+              "correct": 613
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 561,
+              "reported": 431,
+              "correct": 431
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 802,
+              "reported": 593,
+              "correct": 593
+            },
+            {
+              "group": "lichen",
+              "strand": 1,
+              "expected": 938,
+              "reported": 642,
+              "correct": 642
+            }
+          ]
+        }
+      },
+      "original": "d73e8b81a55dde3c8c288757c84214582bacc87c112bf372ff8d293590630b3b"
+    },
+    "monkeyflower": {
+      "input": "a15161dcf231bfa8d1d3d6d21052c869fb0d264a0b91c344f5f6c1191380b798",
+      "records": 22,
+      "builds": {
+        "gnc-prior": {
+          "encode": [
+            2.751,
+            7720
+          ],
+          "decode": [
+            1.3311,
+            5920
+          ],
+          "coverage": [
+            1.091,
+            5736
+          ],
+          "bytes": 1839,
+          "archive": "1af08cf42bf940e311d4735d36e061652aa6b6f82deb1df8bb346a89f2f6528c",
+          "restored": "a15161dcf231bfa8d1d3d6d21052c869fb0d264a0b91c344f5f6c1191380b798",
+          "rows": [
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 224,
+              "reported": 224,
+              "correct": 218
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 225,
+              "reported": 246,
+              "correct": 197
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 225,
+              "reported": 223,
+              "correct": 223
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 224,
+              "reported": 224,
+              "correct": 224
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 225,
+              "reported": 140,
+              "correct": 139
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 225,
+              "reported": 197,
+              "correct": 197
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 225,
+              "reported": 224,
+              "correct": 222
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 225,
+              "reported": 225,
+              "correct": 225
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 224,
+              "reported": 224,
+              "correct": 224
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 208,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 211,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 215,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 215,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 215,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 217,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 210,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 204,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 210,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 211,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 210,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 210,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        },
+        "gnc": {
+          "encode": [
+            2.8385,
+            7668
+          ],
+          "decode": [
+            1.513,
+            5940
+          ],
+          "coverage": [
+            1.1142,
+            5576
+          ],
+          "bytes": 1839,
+          "archive": "1af08cf42bf940e311d4735d36e061652aa6b6f82deb1df8bb346a89f2f6528c",
+          "restored": "a15161dcf231bfa8d1d3d6d21052c869fb0d264a0b91c344f5f6c1191380b798",
+          "rows": [
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 224,
+              "reported": 224,
+              "correct": 218
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 225,
+              "reported": 246,
+              "correct": 197
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 225,
+              "reported": 223,
+              "correct": 223
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 224,
+              "reported": 224,
+              "correct": 224
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 225,
+              "reported": 140,
+              "correct": 139
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 225,
+              "reported": 197,
+              "correct": 197
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 225,
+              "reported": 224,
+              "correct": 222
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 225,
+              "reported": 225,
+              "correct": 225
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 224,
+              "reported": 224,
+              "correct": 224
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 208,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 211,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 215,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 215,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 215,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 217,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 210,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 204,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 210,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 211,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 210,
+              "reported": 0,
+              "correct": 0
+            },
+            {
+              "group": "monkeyflower",
+              "strand": 1,
+              "expected": 210,
+              "reported": 0,
+              "correct": 0
+            }
+          ]
+        }
+      },
+      "original": "dfb42b3eabd0b218c2e477e11943052f218e6c8cea25d1ed7f6ecf0b12dc859b"
+    }
+  }
+}

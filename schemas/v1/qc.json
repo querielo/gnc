@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GNC v1 qc",
+  "type": "object",
+  "properties": {
+    "num_files": {
+      "type": "integer"
+    },
+    "num_records": {
+      "type": "integer"
+    },
+    "total_bases": {
+      "type": "integer"
+    },
+    "N50": {
+      "type": "integer"
+    },
+    "L50": {
+      "type": "integer"
+    },
+    "N90": {
+      "type": "integer"
+    },
+    "L90": {
+      "type": "integer"
+    },
+    "min_len": {
+      "type": "integer"
+    },
+    "median_len": {
+      "type": "integer"
+    },
+    "max_len": {
+      "type": "integer"
+    },
+    "mean_len": {
+      "type": "number"
+    },
+    "auN": {
+      "type": "number"
+    },
+    "elapsed_ms": {
+      "type": "number"
+    },
+    "decode_tier": {
+      "type": "string"
+    },
+    "zero_bma_decode": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "num_files",
+    "num_records",
+    "total_bases",
+    "N50",
+    "L50",
+    "N90",
+    "L90",
+    "min_len",
+    "median_len",
+    "max_len",
+    "mean_len",
+    "auN",
+    "elapsed_ms",
+    "decode_tier",
+    "zero_bma_decode"
+  ]
+}

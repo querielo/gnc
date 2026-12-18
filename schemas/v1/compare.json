@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GNC v1 compare",
+  "type": "object",
+  "properties": {
+    "k": {
+      "type": "integer"
+    },
+    "sketch_size": {
+      "type": "integer"
+    },
+    "samples1": {
+      "type": "integer"
+    },
+    "samples2": {
+      "type": "integer"
+    },
+    "pairs": {
+      "type": "integer"
+    },
+    "valid_pairs": {
+      "type": "integer"
+    },
+    "undefined_pairs": {
+      "type": "integer"
+    },
+    "elapsed_ms": {
+      "type": "number"
+    },
+    "zero_sequence_decode": {
+      "type": "boolean"
+    },
+    "mean_jaccard": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "max_jaccard": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "mean_est_ani_pct": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "k",
+    "sketch_size",
+    "samples1",
+    "samples2",
+    "pairs",
+    "valid_pairs",
+    "undefined_pairs",
+    "elapsed_ms",
+    "zero_sequence_decode",
+    "mean_jaccard",
+    "max_jaccard",
+    "mean_est_ani_pct"
+  ]
+}

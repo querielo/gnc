@@ -1,0 +1,248 @@
+{
+  "spurge": {
+    "fasta_sha256": "8ded515a79537ad9b871e1851d65054e57ff42b06045db22dd0b29a17a7af43f",
+    "records": 37,
+    "GNC": [
+      "gnc pack --index in.fa block.gnc",
+      41.6729,
+      26488,
+      106819,
+      "b2c85df0a6db1717acd83f689d3585de93707ff059bb806b6e63e7ed1ae3f53c"
+    ],
+    "restored": "8ded515a79537ad9b871e1851d65054e57ff42b06045db22dd0b29a17a7af43f",
+    "default": {
+      "tool": "agc",
+      "bytes": 44163,
+      "sha256": "b1b7daa6c3e7931c0b94aa59f1c6e088b062b567f6aae80face69419c344be13",
+      "restored": "8ded515a79537ad9b871e1851d65054e57ff42b06045db22dd0b29a17a7af43f",
+      "encode": [
+        106.0957,
+        34576
+      ],
+      "decode": [
+        22.6007,
+        6544
+      ],
+      "commands": [
+        "agc create -t 1 -c -o a.agc ref.fa tail.fa",
+        "agc getcol -t 1 -l 100000000 a.agc"
+      ]
+    },
+    "large": {
+      "tool": "agc-large",
+      "bytes": 43694,
+      "sha256": "02a484d2fabfade1ef1f63f4ede1d6891c81cd0ec791a1e7bfc22e6f48176bf7",
+      "restored": "8ded515a79537ad9b871e1851d65054e57ff42b06045db22dd0b29a17a7af43f",
+      "encode": [
+        132.8506,
+        37840
+      ],
+      "decode": [
+        9.7486,
+        6544
+      ],
+      "commands": [
+        "agc create -t 1 -c -s 150000 -b 128 -o a.agc ref.fa tail.fa",
+        "agc getcol -t 1 -l 100000000 a.agc"
+      ]
+    }
+  },
+  "scrap": {
+    "fasta_sha256": "a0cce75bbfdb687b4086c24ca95c68fb4b31002750f016c39ea2d20d70a64480",
+    "records": 237,
+    "GNC": [
+      "gnc pack --index in.fa block.gnc",
+      622.0589,
+      58644,
+      1311808,
+      "0fb7307757bf5af5d5349bbc65e9bb4653607a8250c112b3bb1917c4d4c18c7f"
+    ],
+    "restored": "a0cce75bbfdb687b4086c24ca95c68fb4b31002750f016c39ea2d20d70a64480",
+    "default": {
+      "tool": "agc",
+      "bytes": 547003,
+      "sha256": "d7d0d461dabb0d13f1f043b6645a29934dc4ccf35369bcd0a42b2f61f57452cc",
+      "restored": "a0cce75bbfdb687b4086c24ca95c68fb4b31002750f016c39ea2d20d70a64480",
+      "encode": [
+        1140.1833,
+        83048
+      ],
+      "decode": [
+        166.0909,
+        11728
+      ],
+      "commands": [
+        "agc create -t 1 -c -o a.agc ref.fa tail.fa",
+        "agc getcol -t 1 -l 100000000 a.agc"
+      ]
+    },
+    "large": {
+      "tool": "agc-large",
+      "bytes": 479759,
+      "sha256": "81e00fdd6982b26deb7f3c5a06bb8f97483bdacf737a7607beda5155892f65a7",
+      "restored": "a0cce75bbfdb687b4086c24ca95c68fb4b31002750f016c39ea2d20d70a64480",
+      "encode": [
+        1526.0211,
+        117996
+      ],
+      "decode": [
+        286.0452,
+        17104
+      ],
+      "commands": [
+        "agc create -t 1 -c -s 150000 -b 128 -o a.agc ref.fa tail.fa",
+        "agc getcol -t 1 -l 100000000 a.agc"
+      ]
+    }
+  },
+  "toad": {
+    "fasta_sha256": "0ab04b69d4b163f7fa48313e37b94c9c75cc095bf210522dc85b2852b94c7d40",
+    "input_bytes": 454940,
+    "records": 27,
+    "bases": 454788,
+    "longest": 16844,
+    "large": {
+      "tool": "agc-large",
+      "bytes": 36067,
+      "sha256": "96bfffedff5597020776df9672a5033d453b76b6917dc84f4a878e9be7d58d78",
+      "restored": "0ab04b69d4b163f7fa48313e37b94c9c75cc095bf210522dc85b2852b94c7d40",
+      "encode": [
+        88.7269,
+        17296
+      ],
+      "decode": [
+        2.6877,
+        4432
+      ],
+      "commands": [
+        "agc create -t 1 -c -s 150000 -b 128 -o a.agc ref.fa tail.fa",
+        "agc getcol -t 1 -l 100000000 a.agc"
+      ]
+    }
+  },
+  "fly": {
+    "fasta_sha256": "6772f182f161bf3cc31011f59aca09126b1e62e6086938c93471402531c95e0f",
+    "input_bytes": 10014290,
+    "records": 1925,
+    "bases": 10000000,
+    "longest": 3577807,
+    "large": {
+      "tool": "agc-large",
+      "bytes": 1761058,
+      "sha256": "49ee3e37a9ab6681403629b3b4cba60e53ca46fa26e4e1011d192e7bdc9aad33",
+      "restored": "6772f182f161bf3cc31011f59aca09126b1e62e6086938c93471402531c95e0f",
+      "encode": [
+        1355.1258,
+        78080
+      ],
+      "decode": [
+        414.6008,
+        20944
+      ],
+      "commands": [
+        "agc create -t 1 -s 150000 -b 128 -o a.agc sample00.fa sample01.fa",
+        "agc getcol -t 1 -l 100000000 a.agc"
+      ]
+    }
+  },
+  "nematode": {
+    "fasta_sha256": "6220146cdbbefc63c820898f5e7ee845d2dd4b999fbb52a32d003f65fc8fe0a6",
+    "input_bytes": 10000010,
+    "records": 2,
+    "bases": 10000000,
+    "longest": 5000000,
+    "large": {
+      "tool": "agc-large",
+      "bytes": 2447175,
+      "sha256": "42b729fda4fed172bcacc56e44bb3aee23e25746a6526cc2719b454cd90dcbf9",
+      "restored": "6220146cdbbefc63c820898f5e7ee845d2dd4b999fbb52a32d003f65fc8fe0a6",
+      "encode": [
+        6328.4306,
+        85384
+      ],
+      "decode": [
+        34.0776,
+        28624
+      ],
+      "commands": [
+        "agc create -t 1 -s 150000 -b 128 -o a.agc sample00.fa sample01.fa",
+        "agc getcol -t 1 -l 100000000 a.agc"
+      ]
+    }
+  },
+  "plant": {
+    "fasta_sha256": "03717dbc57208bcca0cc0c99ff080c34fdc7d375ffe68dccfea85436ccd11bf8",
+    "input_bytes": 375538342,
+    "records": 130,
+    "bases": 375537542,
+    "longest": 32639092,
+    "large": {
+      "tool": "agc-large",
+      "bytes": 35356582,
+      "sha256": "678c6a2b68ee3176f6d082985bff4371165450bd6a1206430974b4b731a69eb8",
+      "restored": "03717dbc57208bcca0cc0c99ff080c34fdc7d375ffe68dccfea85436ccd11bf8",
+      "encode": [
+        15525.713,
+        1088316
+      ],
+      "decode": [
+        1032.6039,
+        253056
+      ],
+      "commands": [
+        "agc create -t 1 -s 150000 -b 128 -o a.agc sample00.fa sample01.fa sample02.fa",
+        "agc getcol -t 1 -l 100000000 a.agc"
+      ]
+    }
+  },
+  "yeast": {
+    "fasta_sha256": "42f700da149bff409da8bbe81165e6fe75b5fb6a6a130e606937ec8572c6e75c",
+    "input_bytes": 342512360,
+    "records": 469,
+    "bases": 342509187,
+    "longest": 4636761,
+    "large": {
+      "tool": "agc-large",
+      "bytes": 49634332,
+      "sha256": "ed506588eb9c666197112a04074c48c87aa0d358dd4e06f3114d1d46a965b288",
+      "restored": "42f700da149bff409da8bbe81165e6fe75b5fb6a6a130e606937ec8572c6e75c",
+      "encode": [
+        237065.1783,
+        724668
+      ],
+      "decode": [
+        10236.78,
+        164744
+      ],
+      "commands": [
+        "agc create -t 1 -s 150000 -b 128 -o a.agc sample00.fa sample01.fa sample02.fa sample03.fa sample04.fa sample05.fa sample06.fa sample07.fa sample08.fa sample09.fa sample10.fa sample11.fa sample12.fa sample13.fa sample14.fa sample15.fa sample16.fa sample17.fa sample18.fa sample19.fa sample20.fa sample21.fa sample22.fa sample23.fa sample24.fa sample25.fa sample26.fa sample27.fa sample28.fa sample29.fa",
+        "agc getcol -t 1 -l 100000000 a.agc"
+      ]
+    }
+  },
+  "worm": {
+    "fasta_sha256": "79eaa47b5772d43f8ced191431f8210748f260ed7c475eaa983a6df15dcbbfbb",
+    "input_bytes": 418148251,
+    "records": 496,
+    "bases": 418144889,
+    "longest": 10667848,
+    "large": {
+      "tool": "agc-large",
+      "bytes": 29506426,
+      "sha256": "b9e29b0c5a0e8b909f4d3c9e52bdbb683d8eca08f914b3c2cef713e6f7fa0717",
+      "restored": "79eaa47b5772d43f8ced191431f8210748f260ed7c475eaa983a6df15dcbbfbb",
+      "encode": [
+        12534.7646,
+        959064
+      ],
+      "decode": [
+        783.549,
+        174184
+      ],
+      "commands": [
+        "agc create -t 1 -s 150000 -b 128 -o a.agc sample00.fa sample01.fa sample02.fa sample03.fa",
+        "agc getcol -t 1 -l 100000000 a.agc"
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GNC v1 sketch",
+  "type": "object",
+  "properties": {
+    "k": {
+      "type": "integer"
+    },
+    "sketch_size": {
+      "type": "integer"
+    },
+    "num_samples": {
+      "type": "integer"
+    },
+    "sketch_strategy": {
+      "type": "string"
+    },
+    "zero_sequence_decode": {
+      "type": "boolean"
+    },
+    "sketches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_idx": {
+            "type": "integer"
+          },
+          "num_hashes": {
+            "type": "integer"
+          },
+          "sample": {
+            "type": "string"
+          },
+          "hashes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            }
+          }
+        },
+        "required": [
+          "record_idx",
+          "num_hashes",
+          "sample",
+          "hashes"
+        ]
+      }
+    }
+  },
+  "required": [
+    "k",
+    "sketch_size",
+    "num_samples",
+    "sketch_strategy",
+    "zero_sequence_decode",
+    "sketches"
+  ]
+}

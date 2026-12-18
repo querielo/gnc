@@ -1,0 +1,4 @@
+collection,method,median_ms,median_peak_MiB,q1_ms,q3_ms
+whole_fly,Old,1117.7132,207.5137,1111.1589,1123.2481
+whole_fly,Core,1110.1296,207.623,1107.2714,1116.9634
+whole_fly,GNC,1109.7331,207.7637,1095.0067,1132.7919

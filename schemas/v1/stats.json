@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GNC v1 stats",
+  "type": "object",
+  "properties": {
+    "archive_bytes": {
+      "type": "integer"
+    },
+    "num_records": {
+      "type": "integer"
+    },
+    "total_bases": {
+      "type": "integer"
+    },
+    "elapsed_ms": {
+      "type": "number"
+    },
+    "archive_mode": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "archive_bytes",
+    "num_records",
+    "total_bases",
+    "elapsed_ms",
+    "archive_mode"
+  ]
+}

@@ -1,0 +1,4 @@
+# Keep source and benchmark identities stable across checkouts.
+* text=auto eol=lf
+*.pdf binary
+*.png binary

@@ -1,0 +1,112 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build-release:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset: gnc-linux-x86_64
+          - os: macos-15
+            asset: gnc-macos-arm64
+          - os: windows-latest
+            asset: gnc-windows-x86_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libzstd-dev zlib1g-dev cmake pkg-config
+
+      - name: Install dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: brew install zstd cmake pkg-config
+
+      - name: Build & Test (Linux / macOS)
+        if: runner.os != 'Windows'
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGNC_NATIVE_OPT=OFF
+          cmake --build build -j
+          ctest --test-dir build --output-on-failure
+
+      - name: Package Release Tarball (Linux / macOS)
+        if: runner.os != 'Windows'
+        run: |
+          mkdir -p dist/${{ matrix.asset }}/bin dist/${{ matrix.asset }}/lib dist/${{ matrix.asset }}/include
+          cp build/gnc dist/${{ matrix.asset }}/bin/
+          cp build/libgnc.* dist/${{ matrix.asset }}/lib/
+          cp include/gnc.h dist/${{ matrix.asset }}/include/
+          cp LICENSE README.md dist/${{ matrix.asset }}/
+          tar -czf ${{ matrix.asset }}.tar.gz -C dist ${{ matrix.asset }}
+          shasum -a 256 ${{ matrix.asset }}.tar.gz > ${{ matrix.asset }}.tar.gz.sha256
+
+      - name: Build & Test (Windows MSVC, static zlib/zstd)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          cmake -S . -B build -DGNC_NATIVE_OPT=OFF -DGNC_FETCH_DEPS=ON
+          cmake --build build --config Release --target gnc libgnc -j
+          ctest --test-dir build -C Release --output-on-failure
+
+      - name: Package Release Zip (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $root = "dist/${{ matrix.asset }}"
+          New-Item -ItemType Directory -Force -Path "$root/bin", "$root/lib", "$root/include" | Out-Null
+          Copy-Item build/Release/gnc.exe "$root/bin/"
+          Copy-Item build/Release/gnc.dll "$root/bin/"
+          Copy-Item build/Release/gnc.lib "$root/lib/"
+          Copy-Item include/gnc.h "$root/include/"
+          Copy-Item LICENSE, README.md "$root/"
+          Compress-Archive -Path $root -DestinationPath "${{ matrix.asset }}.zip" -Force
+          $hash = (Get-FileHash -Algorithm SHA256 "${{ matrix.asset }}.zip").Hash.ToLower()
+          "$hash  ${{ matrix.asset }}.zip" | Set-Content -NoNewline "${{ matrix.asset }}.zip.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}.*
+          if-no-files-found: error
+
+  publish:
+    needs: build-release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - name: Verify release checksums and test versioned image
+        run: |
+          (cd assets && sha256sum -c *.sha256)
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_REF_NAME#v}"
+          bash tests/container.sh "$image"
+          docker run --rm "$image" --version 2>&1 | grep -F "${GITHUB_REF_NAME#v}"
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+      - name: Publish image when enabled
+        if: vars.GNC_PUBLISH_IMAGE == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"
+      - uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          files: assets/*
