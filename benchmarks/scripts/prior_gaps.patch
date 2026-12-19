@@ -1,0 +1,542 @@
+--- a/src/anchor_projection.inc
++++ b/src/anchor_projection.inc
+@@ -166,16 +166,8 @@
+             const u64 a = std::min(p.root, anchor_at(p, p.len - 1));
+             const u64 b = std::max(p.root, anchor_at(p, p.len - 1)) + 1;
+             const i64 multiplicity = p.step == 0 ? static_cast<i64>(p.len) : 1;
+-            // Adjacent substitutions need no extra coverage boundaries.
+-            const size_t n = events.size();
+-            if (n && events.back().first == a && events.back().second == -multiplicity)
+-                events.back().first = b;
+-            else if (n && events[n - 2].first == b && events[n - 2].second == multiplicity)
+-                events[n - 2].first = a;
+-            else {
+-                events.emplace_back(a, multiplicity);
+-                events.emplace_back(b, -multiplicity);
+-            }
++            events.emplace_back(a, multiplicity);
++            events.emplace_back(b, -multiplicity);
+         }
+     std::sort(events.begin(), events.end());
+     std::vector<AnchorInterval> result;
+@@ -508,8 +500,7 @@
+     return lit;
+ }
+ 
+-static AnchorProjection compute_anchor_projection(const ArchiveView& av, std::ostream* provenance = nullptr,
+-                                                  bool coverage_only = false) {
++static AnchorProjection compute_anchor_projection(const ArchiveView& av, std::ostream* provenance = nullptr) {
+     auto st = load_mode1_lite(av.core_ptr, av.core_len, true, true, true, true);
+     AnchorProjection proj;
+     proj.M = st.num_recs;
+@@ -525,32 +516,19 @@
+             if (rlen > std::numeric_limits<u32>::max()) throw std::runtime_error("anchor coordinates exceed 32-bit limit");
+             proj.L = rlen;
+         }
+-        if (provenance) {
++        if (provenance)
+             for (const auto& piece : current) {
+-                char line[128]; // Four 64-bit decimals and three small signed fields.
+-                char* next = line;
+-                auto field = [&](auto value) {
+-                    next = std::to_chars(next, next + 20, value).ptr;
+-                    *next++ = '\t';
+-                };
+-                field(r);
+-                field(piece.out);
+-                field(piece.out + piece.len);
+-                if (piece.known) {
+-                    field(piece.root);
+-                    field(+piece.step);
+-                    field(+piece.strand);
+-                    field(+piece.change);
+-                } else {
+-                    next = std::copy_n("NA\tNA\tNA\tNA\t", 12, next);
+-                }
+-                next[-1] = '\n';
+-                provenance->write(line, next - line);
+-            }
+-        }
++                *provenance << r << '\t' << piece.out << '\t' << (piece.out + piece.len) << '\t';
++                if (piece.known)
++                    *provenance << piece.root << '\t' << +piece.step << '\t' << +piece.strand << '\t'
++                                << static_cast<unsigned>(piece.change);
++                else
++                    *provenance << "NA\tNA\tNA\tNA";
++                *provenance << '\n';
++            }
+         auto unique = unique_anchor_intervals(current);
+         proj.sample_unique[r] = unique;
+-        if (!coverage_only && r > 0) {
++        if (r > 0) {
+             for (const auto& p : current)
+                 if (p.known && p.change) variants[r].push_back(p);
+         }
+@@ -567,7 +545,6 @@
+     }
+     proj.callable = count_anchor_intervals(proj.core);
+ 
+-    if (coverage_only) return proj;
+     constexpr u8 code[4] = {0, 1, 0, 2}; // nonzero XOR 1->Tv1, 2->Ts, 3->Tv2
+     for (size_t r = 1; r < proj.M; ++r) {
+         for (const auto& p : variants[r]) {
+@@ -735,7 +712,7 @@
+         p.core = callable_intervals(bad);
+         p.unique_bp = mode2_sample_callable(ap);
+     } else
+-        p = compute_anchor_projection(av, provenance.is_open() ? &provenance : nullptr, true);
++        p = compute_anchor_projection(av, provenance.is_open() ? &provenance : nullptr);
+     if (!out_path.empty()) {
+         std::ofstream out(out_path);
+         if (!out) throw std::runtime_error("cannot open coverage output");
+--- a/src/container.inc
++++ b/src/container.inc
+@@ -61,7 +61,6 @@
+ constexpr u64 GNC_TLV_INTERVAL_INDEX = 2ull;
+ constexpr u64 GNC_TLV_BLOCK_INDEX = 3ull;
+ constexpr u64 GNC_TLV_PREDICTED_INDEX = 4ull;
+-constexpr u64 GNC_TLV_MASK_INDEX = 5ull;
+ constexpr size_t DEFAULT_K = 21, DEFAULT_S = 1000;
+ 
+ struct ContainerSlice {
+@@ -120,8 +119,7 @@
+             if (etag == GNC_TLV_SEEK_TABLE) {
+                 cs.seek_tlv_ptr = data + pos;
+                 cs.seek_tlv_len = static_cast<size_t>(tlen64);
+-            } else if (etag == GNC_TLV_INTERVAL_INDEX || etag == GNC_TLV_BLOCK_INDEX ||
+-                       etag == GNC_TLV_PREDICTED_INDEX || etag == GNC_TLV_MASK_INDEX) {
++            } else if (etag == GNC_TLV_INTERVAL_INDEX || etag == GNC_TLV_BLOCK_INDEX || etag == GNC_TLV_PREDICTED_INDEX) {
+                 if (cs.interval_ptr) throw GncCorruptError("duplicate interval index");
+                 cs.interval_ptr = data + pos;
+                 cs.interval_len = static_cast<size_t>(tlen64);
+--- a/src/native.inc
++++ b/src/native.inc
+@@ -118,6 +118,8 @@
+     }
+ }
+ 
++static std::vector<u8> build_interval_index(const u8*, size_t);
++
+ void encode_full_fasta_multi(const std::vector<std::string>& file_paths, const std::string& out_path, const GncOptions& opt,
+                              int penalty) {
+     FastaData fd;
+@@ -229,7 +231,7 @@
+     const auto& meta = meta_z ? meta_comp : meta_buf;
+     std::vector<u8> out;
+     // Compare complete archives, including variable-length framing and any seek table.
+-    auto consider = [&](const std::vector<u8>& core, std::vector<u8> ext = {}) {
++    auto consider = [&](const std::vector<u8>& core) {
+         std::vector<u8> payload = {'G', 'N', 'C', 0, 3, static_cast<u8>(meta_z)};
+         put_vint(payload, meta_buf.size());
+         put_vint(payload, meta.size());
+@@ -237,20 +239,17 @@
+         payload.reserve(payload.size() + meta.size() + core.size());
+         payload.insert(payload.end(), meta.begin(), meta.end());
+         payload.insert(payload.end(), core.begin(), core.end());
++        std::vector<u8> ext;
+         if (opt.write_seek_index) ext = build_seek_table_tlv(core.data(), core.size());
++        if (opt.interval_index && core[4] == 1) ext = build_interval_index(core.data(), core.size());
+         const u64 required = core[4] == NATIVE_PANEL ? REQUIRE_NATIVE_PANEL : 0;
+         auto candidate = wrap_gnc_container(payload, ext, 0, required);
+         if (out.empty() || candidate.size() < out.size()) out = std::move(candidate);
+     };
+ 
+     const auto* masks = any_lc ? &lc_seqs : nullptr;
+-    auto structural = [&](int cost) {
+-        std::vector<u8> index;
+-        auto core = encode_synteny_dag(fd, opt, masks, cost, opt.interval_index ? &index : nullptr);
+-        consider(core, std::move(index));
+-    };
+-    if (penalty != 3) structural(6);
+-    if (opt.max_mode && penalty != 6) structural(3);
++    if (penalty != 3) consider(encode_synteny_dag(fd, opt, masks, 6));
++    if (opt.max_mode && penalty != 6) consider(encode_synteny_dag(fd, opt, masks, 3));
+     if ((opt.packed || opt.max_mode) && opt.allow_aligned_panel && !opt.write_seek_index && !any_lc &&
+         fd.total_bases <= (1ULL << 34) && should_try_aligned_panel(fd)) {
+         consider(encode_aligned_panel(fd, opt, true));
+--- a/src/parse.inc
++++ b/src/parse.inc
+@@ -1,62 +1,68 @@
+-// A failed compression match still gives a candidate root diagonal.
+-struct RootSeed {
+-    size_t pos, ref;
+-    bool reverse;
++// Reuse rejected root seeds without another hash table. A diagonal needs
++// two disjoint seeds. Overlapping chains and overflow are ambiguous.
++struct RootChain {
++    struct Hit {
++        i64 origin;
++        size_t first, end;
++        bool reverse;
++    };
++    std::array<Hit, 8> hits{};
++    size_t count = 0;
++
++    void add(size_t pos, size_t ref, size_t k, bool rc) {
++        const i64 origin = rc ? i64(ref + k + pos) : i64(ref) - i64(pos);
++        for (size_t j = 0; j < count && j < hits.size(); ++j) {
++            auto& h = hits[j];
++            if (h.origin != origin || h.reverse != rc) continue;
++            if (pos >= h.first + k) h.end = pos + k;
++            return;
++        }
++        if (count < hits.size()) hits[count++] = {origin, pos, 0, rc};
++        else count = hits.size() + 1;
++    }
++
++    void visit(size_t len, auto copy) const {
++        if (count > hits.size()) return;
++        const Hit *first = nullptr, *last = nullptr;
++        for (size_t j = 0; j < count; ++j) {
++            const auto& h = hits[j];
++            if (!h.end || h.end > len) continue;
++            if (last && last->end > h.first) return;
++            if (!first) first = &h;
++            last = &h;
++        }
++        // Keep the gap between diagonals unassigned.
++        for (size_t j = 0; j < count; ++j) {
++            const auto& h = hits[j];
++            if (!h.end || h.end > len) continue;
++            const size_t lo = &h == first ? 0 : h.first;
++            const size_t hi = &h == last ? len : h.end;
++            const i64 off = h.reverse ? h.origin - i64(hi) : h.origin + i64(lo);
++            if (off >= 0) copy(lo, hi, static_cast<size_t>(off), h.reverse);
++        }
++    }
+ };
+ 
+-// Extend outwards from a seed, independently on either side. Require a
+-// full window even at a row edge. Discard one window beside a failed test
+-// because a strict majority can still straddle a breakpoint.
+-template <size_t K>
+-static void recover_root(const std::vector<RootSeed>& seeds, const u8* seq, size_t len,
+-                         const u8* root, size_t size, std::vector<SnpsTmp>& edits, auto copy) {
++// Check the entire ungapped span. In each block, matching the root must
++// beat both a strict majority and predicting the most frequent symbol.
++static bool verify_root_copy(const u8* seq, const u8* ref, size_t len, bool rc, std::vector<SnpsTmp>& edits) {
+     constexpr size_t block = 128;
+-    if (len < block) return;
+-    size_t covered = 0;
+-    for (const auto& [pos, ref, rc] : seeds) {
+-        if (pos < covered || pos + K > len) continue;
+-        auto offset = [&](size_t i) { return rc ? ref + K - 1 + pos - i : ref + i - pos; };
+-        auto base = [&](size_t i) {
+-            const u8 ch = root[offset(i)];
+-            return TBL.b2i[rc ? TBL.comp_ascii[ch] : ch];
+-        };
+-        auto valid = [&](size_t start) {
+-            if (offset(start) >= size || offset(start + block - 1) >= size) return false;
+-            size_t counts[4]{}, matches = 0;
+-            for (size_t i = start; i < start + block; ++i) {
+-                const auto a = TBL.b2i[seq[i]], b = base(i);
+-                if (a >= 4 || b >= 4) return false;
+-                ++counts[a];
+-                matches += a == b;
+-            }
+-            return matches * 2 > block && matches > *std::max_element(counts, counts + 4);
+-        };
+-        size_t lo = pos, hi = pos;
+-        while (lo >= covered + block && valid(lo - block)) lo -= block;
+-        while (hi + block <= len && valid(hi)) hi += block;
+-        if (lo == covered || (lo < block && valid(0))) lo = covered;
+-        else lo += block;
+-        if (len - hi < block && valid(len - block)) hi = len;
+-        else if (hi >= block) hi -= block;
+-        else continue;
+-        if (lo > pos || pos + K > hi || hi - lo < block || hi - lo > UINT32_MAX) continue;
+-
+-        // Verify a second disjoint word even when hash sampling skipped it.
+-        size_t exact = 0, words = 0;
+-        edits.clear();
+-        for (size_t i = lo; i < hi; ++i) {
+-            const auto a = TBL.b2i[seq[i]], b = base(i);
+-            if (a != b) {
+-                edits.push_back({static_cast<u32>(i - lo), TBL.alt_enc[b][a]});
+-                exact = 0;
+-            } else if (++exact == K) {
+-                ++words;
+-                exact = 0;
+-            }
+-        }
+-        covered = hi;
+-        if (words >= 2) copy(lo, hi, offset(rc ? hi - 1 : lo), rc);
++    if (len < block) return false;
++    edits.clear();
++    for (size_t start = 0; start < len;) {
++        const size_t end = len - start < 2 * block ? len : start + block;
++        size_t counts[4]{}, matches = 0;
++        for (size_t i = start; i < end; ++i) {
++            const auto a = TBL.b2i[seq[i]], b = TBL.b2i[rc ? TBL.comp_ascii[ref[len - 1 - i]] : ref[i]];
++            if (a >= 4 || b >= 4) return false;
++            ++counts[a];
++            if (a == b) ++matches;
++            else edits.push_back({static_cast<u32>(i), TBL.alt_enc[b][a]});
++        }
++        if (2 * matches <= end - start || matches <= *std::max_element(counts, counts + 4)) return false;
++        start = end;
+     }
++    return true;
+ }
+ 
+ // Seed matches in both orientations. Flush pending literals before emitting each accepted copy.
+@@ -214,11 +220,12 @@
+             }
+         };
+ 
+-        std::vector<RootSeed> seeds;
++        RootChain chain;
+         auto emit_lit = [&](size_t start, size_t len) {
+             size_t cursor = 0;
+-            recover_root<K>(seeds, sp + start, len, ro_arena.data(), base_size, snps_fwd_cand,
+-                            [&](size_t lo, size_t hi, size_t off, bool rc) {
++            chain.visit(len, [&](size_t lo, size_t hi, size_t off, bool rc) {
++                if (off > base_size || hi - lo > base_size - off) return;
++                if (!verify_root_copy(sp + start + lo, ro_arena.data() + off, hi - lo, rc, snps_fwd_cand)) return;
+                 literal(start + cursor, lo - cursor);
+                 emit_copy(start + lo, hi - lo, off, rc, snps_fwd_cand);
+                 cursor = hi;
+@@ -238,7 +245,7 @@
+         size_t miss_streak = 0;
+         int just_matched = 0;
+         auto restart = [&](int direction) {
+-            seeds.clear();
++            chain.count = 0;
+             lit_start = pos;
+             fwd_k = rc_k = 0;
+             valid = miss_streak = 0;
+@@ -534,22 +541,12 @@
+                     }
+                 }
+ 
+-                // A coincidental suffix at a break can propagate through every
+-                // descendant. Leave half a seed literal on exposed internal edges.
+-                if (best_ref_off >= base_size && snps_best.empty() && best_len >= size_t(min_score) + K) {
+-                    const size_t left = mstart > lit_start ? K / 2 : 0;
+-                    const size_t right = mstart + best_len < n ? K / 2 : 0;
+-                    best_ref_off += best_is_rc ? right : left;
+-                    mstart += left;
+-                    best_len -= left + right;
+-                }
+                 if (mstart > lit_start) emit_lit(lit_start, mstart - lit_start);
+                 emit_copy(mstart, best_len, best_ref_off, best_is_rc, snps_best);
+                 pos = mstart + best_len;
+                 restart(best_is_rc ? 2 : 1);
+             } else {
+-                if (root_hits == 1 && (seeds.empty() || kstart - lit_start >= seeds.back().pos + K))
+-                    seeds.push_back({kstart - lit_start, root_pos, root_rc});
++                if (root_hits == 1) chain.add(kstart - lit_start, root_pos, K, root_rc);
+                 ++pos;
+                 ++miss_streak;
+             }
+--- a/src/random_access.inc
++++ b/src/random_access.inc
+@@ -75,24 +75,11 @@
+ // Each directory entry bounds one short, independently decodable span stream.
+ constexpr size_t spans_per_block = 64;
+ 
+-static std::vector<u8> build_interval_index(StreamBundle&& sb, size_t count_rows, std::vector<u8>&& exceptions) {
+-    // Reuse the parser output instead of decoding the just-written core.
+-    Mode1LiteStreams st;
+-    st.num_recs = count_rows;
+-    st.total_lit = sb.lit_raw.size();
+-    st.max_arena = sb.arena_limit;
+-    st.ops = std::move(sb.ops);
+-    st.lens = std::move(sb.lens);
+-    st.offs = std::move(sb.offs);
+-    st.snp_cnts = std::move(sb.snp_cnts);
+-    st.snp_gaps_u32 = std::move(sb.snp_gaps_u32);
+-    st.snp_alts = std::move(sb.snp_alts_raw);
+-    st.s_exc = std::move(exceptions);
+-    st.tandem_p = std::move(sb.tandem_p);
+-    sb = {};
++static std::vector<u8> build_interval_index(const u8* core, size_t size) {
++    auto st = load_mode1_lite(core, size, true, true, true, true);
++    if (st.lit_codec_id != 3) throw GncFormatError("interval index requires packed literals");
+     std::vector<u8> directory, spans;
+     std::vector<u64> blocks;
+-    bool packed = false;
+     auto put = [](std::vector<u8>& dst, u64 value, size_t width = 8) {
+         for (size_t j = 0; j < width; ++j) dst.push_back(static_cast<u8>(value >> (8 * j)));
+     };
+@@ -126,29 +113,6 @@
+                 }
+                 next = anchor_at(p, p.len);
+             }
+-            // Replace a more expensive span stream on one diagonal with
+-            // four relative XOR masks per byte. The core remains unchanged.
+-            const auto& first = row[j];
+-            const size_t length = blocks[blocks.size() - 2] - first.out;
+-            const size_t cost = spans.size() - blocks.back();
+-            if ((length + 3) / 4 + 3 >= cost || !first.step || first.step != first.strand) continue;
+-            const bool aligned = std::all_of(row.begin() + j, row.begin() + end, [&](const AnchorPiece& p) {
+-                return p.step == first.step && p.strand == first.strand && p.root == anchor_at(first, p.out - first.out);
+-            });
+-            if (!aligned) continue;
+-            const auto bytes = std::max<size_t>(1, (std::bit_width(first.root) + 6) / 7);
+-            if (2 + bytes + (length + 3) / 4 >= cost) continue;
+-            packed = true;
+-            spans.resize(blocks.back());
+-            spans.push_back(0);
+-            spans.push_back(first.step < 0 ? 7 : 3);
+-            put_vint(spans, first.root);
+-            const auto start = spans.size();
+-            spans.resize(start + (length + 3) / 4);
+-            size_t pos = 0;
+-            for (size_t k = j; k < end; ++k)
+-                for (u64 b = 0; b < row[k].len; ++b, ++pos)
+-                    spans[start + pos / 4] |= row[k].change << (2 * (pos % 4));
+         }
+         // Only rows admitted to the copy arena can be referenced later.
+         if (i && (tape.admitted.empty() || tape.admitted.back().second != i))
+@@ -162,7 +126,7 @@
+     const u64 checkpoints = (count + exception_stride - 1) / exception_stride;
+     const u64 largest = blocks.empty() ? 0 : *std::max_element(blocks.begin(), blocks.end());
+     const u8 width = largest <= UINT8_MAX ? 1 : largest <= UINT16_MAX ? 2 : largest <= UINT32_MAX ? 4 : 8;
+-    std::vector<u8> header{u8(packed ? 4 : 3), width};
++    std::vector<u8> header{3, width};
+     put_vint(header, st.num_recs);
+     put_vint(header, tape.repeats.size());
+     put_vint(header, checkpoints);
+@@ -170,7 +134,7 @@
+                        checkpoints * 16 + blocks.size() * width + spans.size();
+     std::vector<u8> index;
+     index.reserve(bytes + 12);
+-    put_vint(index, packed ? GNC_TLV_MASK_INDEX : GNC_TLV_PREDICTED_INDEX);
++    put_vint(index, GNC_TLV_PREDICTED_INDEX);
+     put_vint(index, bytes);
+     index.insert(index.end(), header.begin(), header.end());
+     index.insert(index.end(), directory.begin(), directory.end());
+@@ -200,7 +164,7 @@
+     u64 literals;
+     const u8* encoded = nullptr;
+     size_t encoded_size = 0;
+-    bool predicted = false, packed = false;
++    bool predicted = false;
+ 
+     static size_t upper(const u8* table, size_t stride, size_t width, size_t lo, size_t hi, u64 key) {
+         while (lo < hi) {
+@@ -223,8 +187,6 @@
+     struct Cursor {
+         size_t offset = 0, limit = 0;
+         u64 end = 0, block_end = 0, root = 0, other = 0;
+-        const u8* masks = nullptr;
+-        bool reverse = false;
+     };
+ 
+     Span span(size_t row, u64 pos, Cursor& cursor) const {
+@@ -245,28 +207,6 @@
+             const u64 limit = i + 1 == piece_count ? encoded_size : index_word(entry + 3 * width, width);
+             if (key >= limit || limit > encoded_size) throw GncCorruptError("invalid interval block");
+             cursor = {size_t(key), size_t(limit), start, end, 0};
+-            if (packed && limit - key >= 2 && !encoded[key] && (encoded[key + 1] == 3 || encoded[key + 1] == 7)) {
+-                cursor.reverse = encoded[key + 1] == 7;
+-                cursor.offset += 2;
+-                cursor.root = get_vint(encoded, cursor.limit, cursor.offset);
+-                if (cursor.limit - cursor.offset != (end - start + 3) / 4)
+-                    throw GncCorruptError("invalid interval masks");
+-                cursor.masks = encoded + cursor.offset;
+-                cursor.other = start;
+-            }
+-        }
+-        if (cursor.masks) {
+-            auto mask = [&](u64 i) {
+-                const auto p = i - cursor.other;
+-                return (cursor.masks[p / 4] >> (2 * (p % 4))) & 3;
+-            };
+-            const auto change = mask(pos);
+-            cursor.end = pos + 1;
+-            while (cursor.end < cursor.block_end && mask(cursor.end) == change) ++cursor.end;
+-            const auto flags = (change << 3) | (cursor.reverse ? 4 : 2);
+-            auto result = at(cursor.other, cursor.end, cursor.root, flags, pos);
+-            result.start = pos;
+-            return result;
+         }
+         while (true) {
+             const auto start = cursor.end;
+@@ -342,7 +282,7 @@
+             const auto* entry = repeats + (i - 1) * 32;
+             const auto start = index_word(entry);
+             const auto pos = index_word(entry + 8), period = index_word(entry + 16);
+-            const auto row = index_word(entry + 24);
++            const auto row = index_word(entry + 3 * width, width);
+             if (!period || period > UINT64_MAX - pos || row >= records)
+                 throw GncCorruptError("invalid interval tandem");
+             const auto phase = (p.source - start) % period;
+@@ -374,8 +314,8 @@
+         const size_t size = av.container.interval_len;
+         if (av.core_mode != 1 || size < 2) throw GncFormatError("missing interval index");
+         width = data[1];
+-        const size_t minimum = data[0] >= 3 ? 1 : data[0] == 2 ? 8 : 4;
+-        if (data[0] < 1 || data[0] > 4 || width < minimum || width > 8 || !std::has_single_bit(width))
++        const size_t minimum = data[0] == 3 ? 1 : data[0] == 2 ? 8 : 4;
++        if (data[0] < 1 || data[0] > 3 || width < minimum || width > 8 || !std::has_single_bit(width))
+             throw GncFormatError("unsupported interval index");
+         size_t p = 2;
+         const u64 n = get_vint(data, size, p), r = get_vint(data, size, p), x = get_vint(data, size, p);
+@@ -392,8 +332,7 @@
+         const u64 n_pieces = index_word(total);
+         pieces = section(n_pieces, 2 * width);
+         if (data[0] >= 2) {
+-            predicted = data[0] >= 3;
+-            packed = data[0] == 4;
++            predicted = data[0] == 3;
+             encoded_size = size - p;
+             encoded = section(encoded_size, 1);
+         }
+--- a/src/structural.inc
++++ b/src/structural.inc
+@@ -1,5 +1,5 @@
+ static std::vector<u8> write_structural(StreamBundle& sb, size_t num_recs, size_t total_bases, const GncOptions& opt,
+-                                        bool has_lc, std::vector<u8> s_exc = {}, std::vector<u8>* exceptions = nullptr) {
++                                        bool has_lc, std::vector<u8> s_exc = {}) {
+     auto& acgt_idx = sb.lit_raw;
+     const bool prepacked = !s_exc.empty();
+     const auto literal_count = prepacked ? total_bases : acgt_idx.size();
+@@ -35,8 +35,8 @@
+         // Indexed queries seek within the original literal-exception bytes.
+         if (opt.interval_index && i == 5) return;
+         const auto& stream = *z_streams[i];
+-        const int level = opt.interval_index && i == 4 ? 1 : lvl_meta;
+-        if (!stream.empty()) z_comp[i] = zstd_compress_buf(stream.data(), stream.size(), level, 1, opt.max_mode);
++        if (!stream.empty())
++            z_comp[i] = zstd_compress_buf(stream.data(), stream.size(), lvl_meta, 1, opt.max_mode);
+     };
+     u8 gap_codec_id = 0;
+     std::vector<u8> comp_gaps_rc;
+@@ -109,8 +109,7 @@
+     auto do_alts = [&]() {
+         comp_alts = encode_snp_alts_rc(sb.snp_alts_raw);
+         if (!sb.snp_alts_raw.empty()) {
+-            const int level = opt.interval_index ? 1 : lvl_meta;
+-            auto z_alts = zstd_compress_buf(sb.snp_alts_raw.data(), sb.snp_alts_raw.size(), level, 1, opt.max_mode);
++            auto z_alts = zstd_compress_buf(sb.snp_alts_raw.data(), sb.snp_alts_raw.size(), lvl_meta, 1, opt.max_mode);
+             if (z_alts.size() < comp_alts.size()) {
+                 alt_codec_id = 1;
+                 comp_alts = std::move(z_alts);
+@@ -183,23 +182,15 @@
+             out.insert(out.end(), src.begin(), src.end());
+         }
+     }
+-    if (exceptions) *exceptions = std::move(s_exc);
+     return out;
+ }
+-
+-static std::vector<u8> build_interval_index(StreamBundle&&, size_t, std::vector<u8>&&);
+ 
+ // The match index and reference arena are gone before entropy coding starts.
+ std::vector<u8> encode_synteny_dag(const FastaData& fd, const GncOptions& opt,
+-                                   const std::vector<std::vector<u8>>* lc_in = nullptr, int mismatch_penalty = 6,
+-                                   std::vector<u8>* index = nullptr) {
++                                   const std::vector<std::vector<u8>>* lc_in = nullptr, int mismatch_penalty = 6) {
+     auto parse = !fd.seqs.empty() && fd.seqs.front().size() >= 15000000 ? parse_records<20> : parse_records<16>;
+     auto sb = parse(fd, opt, lc_in, mismatch_penalty);
+-    std::vector<u8> exceptions;
+-    const auto count = fd.seqs.size();
+-    auto core = write_structural(sb, count, fd.total_bases, opt, lc_in != nullptr, {}, &exceptions);
+-    if (index) *index = build_interval_index(std::move(sb), count, std::move(exceptions));
+-    return core;
++    return write_structural(sb, fd.seqs.size(), fd.total_bases, opt, lc_in != nullptr);
+ }
+ 
+ struct StreamHeader {

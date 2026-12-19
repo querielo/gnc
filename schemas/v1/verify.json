@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GNC v1 verify",
+  "type": "object",
+  "properties": {
+    "archive_bytes": {
+      "type": "integer"
+    },
+    "num_extensions": {
+      "type": "integer"
+    },
+    "num_records": {
+      "type": "integer"
+    },
+    "num_files": {
+      "type": "integer"
+    },
+    "total_bases": {
+      "type": "integer"
+    },
+    "elapsed_ms": {
+      "type": "number"
+    },
+    "format_version": {
+      "type": "string"
+    },
+    "container_type": {
+      "type": "string"
+    },
+    "archive_mode": {
+      "type": "string"
+    },
+    "alignment_status": {
+      "type": "string"
+    },
+    "crc32_verified": {
+      "type": "boolean"
+    },
+    "native_metadata_verified": {
+      "type": "boolean"
+    },
+    "valid": {
+      "const": true
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "native_content_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "archive_bytes",
+    "num_extensions",
+    "num_records",
+    "num_files",
+    "total_bases",
+    "elapsed_ms",
+    "format_version",
+    "container_type",
+    "archive_mode",
+    "alignment_status",
+    "crc32_verified",
+    "native_metadata_verified",
+    "valid",
+    "content_sha256",
+    "native_content_sha256"
+  ]
+}

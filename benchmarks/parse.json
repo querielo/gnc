@@ -1,0 +1,38 @@
+{
+  "toad": {
+    "bytes": 52603,
+    "index": 31423,
+    "restored": "0ab04b69d4b163f7fa48313e37b94c9c75cc095bf210522dc85b2852b94c7d40",
+    "sha256": "6423b077e2ff962c9eee4460224c457d97e601f83fa6c98a6a5f2030a924678c"
+  },
+  "fly": {
+    "bytes": 2829587,
+    "index": 1261381,
+    "restored": "6772f182f161bf3cc31011f59aca09126b1e62e6086938c93471402531c95e0f",
+    "sha256": "dad7799b21a52492075ebfc7e35396bbe9974d81b4303f842047e0bbab8be9b8"
+  },
+  "nematode": {
+    "bytes": 2446597,
+    "index": 53401,
+    "restored": "6220146cdbbefc63c820898f5e7ee845d2dd4b999fbb52a32d003f65fc8fe0a6",
+    "sha256": "7bb7904c81c4fd264d631b214c23fc8a84c6644f4f5c563953210ed764e36715"
+  },
+  "plant": {
+    "bytes": 56924131,
+    "index": 23580831,
+    "restored": "03717dbc57208bcca0cc0c99ff080c34fdc7d375ffe68dccfea85436ccd11bf8",
+    "sha256": "417b8f268928cd2f202101ab531a79d32efb962e7943961926a7000a66f288ea"
+  },
+  "yeast": {
+    "bytes": 44438319,
+    "index": 2597160,
+    "restored": "42f700da149bff409da8bbe81165e6fe75b5fb6a6a130e606937ec8572c6e75c",
+    "sha256": "b921368b1e1a4b16d27024ea096c0b6ba0d057dd1d9d385b3ae7855f1abc1916"
+  },
+  "worm": {
+    "bytes": 35672375,
+    "index": 9329453,
+    "restored": "79eaa47b5772d43f8ced191431f8210748f260ed7c475eaa983a6df15dcbbfbb",
+    "sha256": "32b05ea9c2fb5895e08887795d836fefae97f724e5bc44d724e1d1fb6824576e"
+  }
+}

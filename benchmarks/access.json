@@ -1,0 +1,1425 @@
+{
+  "sources": {
+    "benchmarks/scripts/benchmark_access.py": "7b1f2ba12f8551c21353f306ac3aac8f71fecf081bd9e4a25ace0cfa2b9209e8",
+    "python/pygnc/__init__.py": "d52357badcaba38fd99936a5badf9d6615d90702cca3a1f9048877456f864b5d",
+    "src/anchor_projection.inc": "9e488a0478a1084c2a0651578a95e4fb9cd22602b1b981868986c333ce34a324",
+    "src/cli.inc": "678c58579293ae3daf9ac59d263e934f8c6ea717f4fcee5353faca1d8f9e0631",
+    "src/container.inc": "9a64588df093b8276fc9054c291c7576d1bc2fbb82fa5e2ad746a22096c1f8e6",
+    "src/entropy.inc": "786f4ef8b9746d6834529e8f02f0de156d2b0c214423c692ceb34808bf717eb2",
+    "src/export.inc": "4b7ff451c1c964dd8cb9238ba069823f4c808dad56b128fca8693c4617c891cd",
+    "src/fasta.inc": "b40ee142d1a6659587839f89aa5b2f9f50241cb1f1047b9b17c0136ba142f632",
+    "src/gnc.cpp": "64fa4fd5e09b551b1486aedf3f213d2a8c204c78d03f29f9b7c42974d01066cd",
+    "src/intervals.inc": "a6b05ac84cafe5280966db8689c2e128ed99292958f4f1f199bd0f7c3757d18c",
+    "src/matches.inc": "c6f1d2296c1134aae58173036e92a90897542938ec3ccd0005f32bf3e5e6fab9",
+    "src/native.inc": "b354a7a17294711e4625265cf47665bfc0b8f5d8a3691f0c19c40fc6471bf526",
+    "src/panel.inc": "3b043856a10b53f7b0eaafbc67ea6f99100a20a34707a26f2bcc53529065efbf",
+    "src/parse.inc": "1bdbb119f10f71816abebc4a20ef5c35ad7401624b143e1e9ed37d11565e17f2",
+    "src/population.inc": "458becf986b7655ab3029c8d4155c7a0e5e85c081da46c0e56378f4f4883096a",
+    "src/random_access.inc": "e88257a19bfe77bea060a78397e0855ac1a0084cdaec2907553d8e71c7ddf296",
+    "src/rows.inc": "1c2f4b98148ce004a3ccaeb31ab8e21d4e233c1480284dc0add197a871605ccd",
+    "src/search.inc": "b66bf76bb46c61b16ae8b0ea6ad3b66ab185c8130a33387273954627b08257e0",
+    "src/selection.inc": "55eb4fbc03b2cf55cc0f48f0014509ade4c3d65009d1003b2bd05074274756dc",
+    "src/sketch.inc": "9b0c641d095e10c4f0d453c22fbba4e2c17e9106e9b880fe6697066befe42c87",
+    "src/structural.inc": "6ca610b0dab937567ff5c2bbf15bc971ccc4364ac164d6f7f81e195eb6cd4f9c",
+    "src/twobit.inc": "4a8027e3728be9d2b99d08f9748fcbc4d35a4c367e46a77df37661c2cd5dbf44",
+    "src/variants.inc": "44b1c8ec4e6c2312b1ac35a4d33388683a175f6cd6daecb91995a132cad87dea",
+    "src/windows.inc": "6406446beb47ab1d1170410adb9ea2a807242a2574de68ce93edd6243e002cdd"
+  },
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "pysam": "0.24.1",
+  "lib": "fd7fada2dc27307abc0582d3c5f0b89ca130b59e8b37f925692408bc83664bc3",
+  "binaries": {
+    "gnc": "f6f84ab014896ebf6de35a331a8ab50ac61acaed930ac14598e98622ac44ad43",
+    "samtools": "70690f76f175487f4b8fa31c33cd145413e8f999fa811cd21526484d341967be",
+    "bedtools": "9cdc4e28ce5c5b5c8c07badcce078339fdbc67d65f91dac4c90ac691898aaf3f",
+    "measure_process": "dc50a23e4948b5670846ab4f53057536393b9d04059c1155429e00165770c9de"
+  },
+  "results": {
+    "toad": {
+      "fasta_sha256": "0ab04b69d4b163f7fa48313e37b94c9c75cc095bf210522dc85b2852b94c7d40",
+      "input_bytes": 454940,
+      "records": 27,
+      "bases": 454788,
+      "longest": 16844,
+      "setup": {
+        "in.fa.fai": [
+          2.8543,
+          3960,
+          763
+        ],
+        "in.gnc": [
+          11.5638,
+          9108,
+          18938
+        ],
+        "in.2bit": [
+          9.4411,
+          6340,
+          119167
+        ]
+      },
+      "open_ms": {
+        "pysam": 6.645237997872755,
+        "gnc": 42.9729480019887
+      },
+      "trials": {
+        "32x50": {
+          "faidx": {
+            "samtools faidx -n 60 in.fa -r regions": [
+              [
+                2.3898,
+                4228,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                2.0954,
+                4308,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                2.2134,
+                4216,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                2.2799,
+                4156,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                2.229,
+                4204,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                2.0575,
+                4256,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ]
+            ],
+            "gnc faidx --zero-decode in.gnc -r regions": [
+              [
+                4.0399,
+                6076,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                3.9864,
+                6148,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                4.1369,
+                6152,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                3.5579,
+                6072,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                2.8288,
+                6172,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                5.5803,
+                5888,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ]
+            ],
+            "gnc faidx --zero-decode --twobit in.2bit -r regions": [
+              [
+                2.6709,
+                5532,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                2.5693,
+                5528,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                2.5792,
+                5492,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                2.2601,
+                5732,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                2.6832,
+                5572,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ],
+              [
+                2.4875,
+                5464,
+                "ca1273a7b371bb54a07efbfea1741d23952bba02e0db858c8936472b4b088de2"
+              ]
+            ]
+          },
+          "bed": {
+            "bedtools getfasta -fi in.fa -bed bed -s": [
+              [
+                2.1926,
+                5760,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                2.5673,
+                5832,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                4.8407,
+                5844,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                4.6953,
+                5576,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                3.154,
+                5796,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                3.2335,
+                5624,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ]
+            ],
+            "gnc bed --by-name --zero-decode in.gnc bed": [
+              [
+                2.9669,
+                6020,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                2.9388,
+                6108,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                9.9638,
+                5952,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                10.0895,
+                6160,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                5.0552,
+                6148,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                3.7527,
+                5960,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ]
+            ],
+            "gnc bed --by-name --zero-decode --twobit in.2bit bed": [
+              [
+                2.1591,
+                5500,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                2.097,
+                5524,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                8.8639,
+                5648,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                5.3683,
+                5492,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                2.753,
+                5628,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ],
+              [
+                3.093,
+                5724,
+                "93b35dfd46308366532acb525b3ceac534ab1c24af8798632171ee5896df3c4c"
+              ]
+            ]
+          },
+          "persistent_ms": {
+            "pysam": [
+              0.10362800094299018,
+              0.1577829971211031,
+              0.10624699643813074,
+              0.1057699992088601,
+              0.08767500548856333,
+              0.09742700058268383
+            ],
+            "gnc": [
+              0.09998900350183249,
+              0.05664700438501313,
+              0.0758440000936389,
+              0.056893994042184204,
+              0.058496996643953025,
+              0.06925000343471766
+            ]
+          }
+        },
+        "1000x500": {
+          "faidx": {
+            "samtools faidx -n 60 in.fa -r regions": [
+              [
+                5.9779,
+                4336,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                5.6941,
+                4316,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                16.0841,
+                4048,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                4.9338,
+                4100,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                4.9704,
+                4316,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                5.7843,
+                4092,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ]
+            ],
+            "gnc faidx --zero-decode in.gnc -r regions": [
+              [
+                7.9755,
+                6340,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                7.1554,
+                6044,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                21.7557,
+                6340,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                7.7192,
+                6116,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                5.9486,
+                6316,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                6.0644,
+                6332,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ]
+            ],
+            "gnc faidx --zero-decode --twobit in.2bit -r regions": [
+              [
+                3.4395,
+                5640,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                3.1404,
+                5680,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                9.2674,
+                5500,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                4.069,
+                5668,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                3.2008,
+                5612,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ],
+              [
+                3.8368,
+                5584,
+                "3c7be88f467edcac77e6634caee1cd8c080f5930bcc2884cde3114d97217edd5"
+              ]
+            ]
+          },
+          "bed": {
+            "bedtools getfasta -fi in.fa -bed bed -s": [
+              [
+                16.5162,
+                5644,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                27.4546,
+                5768,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                11.4391,
+                5732,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                10.3171,
+                5720,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                11.0492,
+                5536,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                11.5007,
+                5584,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ]
+            ],
+            "gnc bed --by-name --zero-decode in.gnc bed": [
+              [
+                7.6856,
+                6200,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                7.1483,
+                6140,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                8.8479,
+                6332,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                6.5722,
+                6344,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                7.0978,
+                6264,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                6.3984,
+                6256,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ]
+            ],
+            "gnc bed --by-name --zero-decode --twobit in.2bit bed": [
+              [
+                3.6226,
+                6012,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                13.0121,
+                5980,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                5.4715,
+                5732,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                3.2688,
+                5784,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                3.3986,
+                5584,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ],
+              [
+                4.4108,
+                5644,
+                "82aa565e320832b56dc80e26c0d7670775f9936051363a2ea8d83fb708b61332"
+              ]
+            ]
+          },
+          "persistent_ms": {
+            "pysam": [
+              10.827395002706908,
+              8.105136999802198,
+              6.973267998546362,
+              3.663605995825492,
+              3.049551996809896,
+              3.7511800037464127
+            ],
+            "gnc": [
+              14.676589002192486,
+              16.520566001418047,
+              4.261843998392578,
+              5.026157996326219,
+              3.5980259999632835,
+              5.227367000770755
+            ]
+          }
+        }
+      }
+    },
+    "plant": {
+      "fasta_sha256": "03717dbc57208bcca0cc0c99ff080c34fdc7d375ffe68dccfea85436ccd11bf8",
+      "input_bytes": 375538342,
+      "records": 130,
+      "bases": 375537542,
+      "longest": 32639092,
+      "setup": {
+        "in.fa.fai": [
+          402.675,
+          3976,
+          4091
+        ],
+        "in.gnc": [
+          28016.2736,
+          938180,
+          38599535
+        ],
+        "in.2bit": [
+          7086.673,
+          301836,
+          93887588
+        ]
+      },
+      "open_ms": {
+        "pysam": 0.19306800095364451,
+        "gnc": 830.13529299933
+      },
+      "trials": {
+        "32x50": {
+          "faidx": {
+            "samtools faidx -n 60 in.fa -r regions": [
+              [
+                2.0355,
+                4468,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                2.1704,
+                4456,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                2.5659,
+                4252,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                2.0334,
+                4400,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                2.207,
+                4460,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                2.4691,
+                4424,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ]
+            ],
+            "gnc faidx --zero-decode in.gnc -r regions": [
+              [
+                998.3623,
+                265636,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                894.0915,
+                265692,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                875.2701,
+                265484,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                870.7877,
+                265664,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                990.8023,
+                265812,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                969.9588,
+                265580,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ]
+            ],
+            "gnc faidx --zero-decode --twobit in.2bit -r regions": [
+              [
+                2.427,
+                5416,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                2.3759,
+                5424,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                2.8377,
+                5536,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                1.9317,
+                5452,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                1.7576,
+                5636,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ],
+              [
+                1.8848,
+                5608,
+                "02915cf09049cd582f132d01d512264d6a60163a57a5f12fe9bb0d8ef4191e00"
+              ]
+            ]
+          },
+          "bed": {
+            "bedtools getfasta -fi in.fa -bed bed -s": [
+              [
+                2.2906,
+                5772,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                3.0132,
+                5780,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                2.461,
+                5744,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                2.4489,
+                5452,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                2.5737,
+                5768,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                2.0766,
+                5580,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ]
+            ],
+            "gnc bed --by-name --zero-decode in.gnc bed": [
+              [
+                854.7884,
+                239604,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                807.4277,
+                239668,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                763.6437,
+                239600,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                754.8687,
+                239580,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                887.799,
+                239660,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                802.0359,
+                239496,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ]
+            ],
+            "gnc bed --by-name --zero-decode --twobit in.2bit bed": [
+              [
+                1.7144,
+                5640,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                1.7099,
+                5616,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                2.0339,
+                5468,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                2.001,
+                5536,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                2.1725,
+                5508,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ],
+              [
+                2.4819,
+                5536,
+                "12508f979f4907eca5aa3d555132205b93e3310dbcef9407b3800b7fa7767910"
+              ]
+            ]
+          },
+          "persistent_ms": {
+            "pysam": [
+              0.11805300164269283,
+              0.11203100439161062,
+              0.10866299999179319,
+              0.13768699864158407,
+              0.1102719979826361,
+              0.1087220007320866
+            ],
+            "gnc": [
+              0.0769219986977987,
+              0.046286004362627864,
+              0.04862399509875104,
+              0.04510200233198702,
+              0.055509997764602304,
+              0.04496300243772566
+            ]
+          }
+        },
+        "1000x500": {
+          "faidx": {
+            "samtools faidx -n 60 in.fa -r regions": [
+              [
+                10.137,
+                4428,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                9.6583,
+                4428,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                10.3566,
+                4264,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                8.3219,
+                4432,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                7.7028,
+                4456,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                12.8125,
+                4228,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ]
+            ],
+            "gnc faidx --zero-decode in.gnc -r regions": [
+              [
+                830.2168,
+                241028,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                799.9421,
+                241156,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                904.931,
+                241048,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                948.2738,
+                241220,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                863.4238,
+                241208,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                875.7752,
+                241040,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ]
+            ],
+            "gnc faidx --zero-decode --twobit in.2bit -r regions": [
+              [
+                4.5864,
+                5412,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                4.3273,
+                5708,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                4.407,
+                5340,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                3.2168,
+                5464,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                4.1854,
+                5540,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ],
+              [
+                5.0299,
+                5484,
+                "0b9a8675ac59b8bf9aecbe2a8c9ff0e056ead242724de0d0429558a4ac7d6946"
+              ]
+            ]
+          },
+          "bed": {
+            "bedtools getfasta -fi in.fa -bed bed -s": [
+              [
+                15.3354,
+                5932,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                17.7636,
+                5804,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                16.6956,
+                5852,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                20.9564,
+                5756,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                18.1545,
+                5872,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                15.6031,
+                5824,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ]
+            ],
+            "gnc bed --by-name --zero-decode in.gnc bed": [
+              [
+                800.5465,
+                241024,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                819.0268,
+                241164,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                936.8549,
+                241160,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                1078.2281,
+                241168,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                887.2012,
+                241232,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                879.6526,
+                241216,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ]
+            ],
+            "gnc bed --by-name --zero-decode --twobit in.2bit bed": [
+              [
+                4.4265,
+                5736,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                5.0149,
+                5716,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                7.3488,
+                5728,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                6.8253,
+                5804,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                9.5641,
+                5844,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ],
+              [
+                5.5508,
+                5816,
+                "96cdcdf0d27394cd8fa9d08527df430487a22f29a139ad3a6dec27b50af3ef7b"
+              ]
+            ]
+          },
+          "persistent_ms": {
+            "pysam": [
+              8.082158994511701,
+              7.305974999326281,
+              9.26789300137898,
+              7.044192992907483,
+              7.599062999361195,
+              8.449027998722158
+            ],
+            "gnc": [
+              4.875813996477518,
+              3.8671079964842647,
+              4.097311000805348,
+              3.1828120045247488,
+              4.207843005133327,
+              3.522551996866241
+            ]
+          }
+        }
+      }
+    },
+    "yeast": {
+      "fasta_sha256": "42f700da149bff409da8bbe81165e6fe75b5fb6a6a130e606937ec8572c6e75c",
+      "input_bytes": 342512360,
+      "records": 469,
+      "bases": 342509187,
+      "longest": 4636761,
+      "setup": {
+        "in.fa.fai": [
+          461.6002,
+          4156,
+          15984
+        ],
+        "in.gnc": [
+          50803.9096,
+          1084060,
+          71263180
+        ],
+        "in.2bit": [
+          7011.106,
+          283816,
+          85639797
+        ]
+      },
+      "open_ms": {
+        "pysam": 0.39681899943389,
+        "gnc": 247.15592300344724
+      },
+      "trials": {
+        "32x50": {
+          "faidx": {
+            "samtools faidx -n 60 in.fa -r regions": [
+              [
+                2.4456,
+                4432,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                2.5087,
+                4408,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                2.5027,
+                4420,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                2.8038,
+                4392,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                3.1368,
+                4288,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                3.8894,
+                4496,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ]
+            ],
+            "gnc faidx --zero-decode in.gnc -r regions": [
+              [
+                164.2027,
+                107208,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                188.5759,
+                107176,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                205.4544,
+                107068,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                149.4026,
+                107224,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                177.9718,
+                107268,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                183.3195,
+                107264,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ]
+            ],
+            "gnc faidx --zero-decode --twobit in.2bit -r regions": [
+              [
+                2.3639,
+                5468,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                2.5188,
+                5728,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                4.0931,
+                5672,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                2.6488,
+                5684,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                3.0803,
+                5684,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ],
+              [
+                3.8367,
+                5752,
+                "fba3c7dd770d14233a06000a76566e5e79d568eeb689be3417c33ec20cc2b43b"
+              ]
+            ]
+          },
+          "bed": {
+            "bedtools getfasta -fi in.fa -bed bed -s": [
+              [
+                3.5842,
+                5772,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                2.6829,
+                5824,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                3.1743,
+                5736,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                3.1475,
+                5664,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                3.0899,
+                5908,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                3.489,
+                5868,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ]
+            ],
+            "gnc bed --by-name --zero-decode in.gnc bed": [
+              [
+                185.1621,
+                107156,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                175.617,
+                107220,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                179.3672,
+                107216,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                159.3533,
+                107380,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                159.4425,
+                107300,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                138.9695,
+                107292,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ]
+            ],
+            "gnc bed --by-name --zero-decode --twobit in.2bit bed": [
+              [
+                2.6107,
+                5656,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                2.0388,
+                5632,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                3.2158,
+                5672,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                2.9887,
+                5656,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                2.7867,
+                5616,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ],
+              [
+                3.0789,
+                5620,
+                "2a3f1dbb5141a23f6542e31583963b23cc9d88e622f691310040f5cfc23a67d0"
+              ]
+            ]
+          },
+          "persistent_ms": {
+            "pysam": [
+              0.1810510002542287,
+              0.15039700519992039,
+              0.13502199726644903,
+              0.14234000263968483,
+              0.2519789995858446,
+              0.14964099682401866
+            ],
+            "gnc": [
+              0.11627899948507547,
+              0.09568899986334145,
+              0.10068899428006262,
+              0.06161499914014712,
+              0.07611100591020659,
+              0.058573001297190785
+            ]
+          }
+        },
+        "1000x500": {
+          "faidx": {
+            "samtools faidx -n 60 in.fa -r regions": [
+              [
+                22.568,
+                4392,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                14.9542,
+                4240,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                13.5393,
+                4508,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                16.194,
+                4460,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                17.2282,
+                4424,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                24.8164,
+                4568,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ]
+            ],
+            "gnc faidx --zero-decode in.gnc -r regions": [
+              [
+                203.4753,
+                134224,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                154.0122,
+                134288,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                147.1635,
+                134208,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                156.3114,
+                134256,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                160.6976,
+                134304,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                206.0142,
+                134132,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ]
+            ],
+            "gnc faidx --zero-decode --twobit in.2bit -r regions": [
+              [
+                7.4984,
+                5928,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                8.0042,
+                5740,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                8.379,
+                5856,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                7.9814,
+                5696,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                6.5024,
+                5636,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ],
+              [
+                7.1636,
+                5872,
+                "889079e1d2be09502a268853b159d3205e5e890c5a923fc2bda75c146960df43"
+              ]
+            ]
+          },
+          "bed": {
+            "bedtools getfasta -fi in.fa -bed bed -s": [
+              [
+                21.9416,
+                5784,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                28.3733,
+                5780,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                23.2613,
+                5696,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                24.6991,
+                5680,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                22.7433,
+                5660,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                25.7555,
+                5716,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ]
+            ],
+            "gnc bed --by-name --zero-decode in.gnc bed": [
+              [
+                162.9388,
+                134268,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                187.4205,
+                134056,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                188.6667,
+                134204,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                170.3143,
+                134256,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                171.5097,
+                134208,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                226.7583,
+                134120,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ]
+            ],
+            "gnc bed --by-name --zero-decode --twobit in.2bit bed": [
+              [
+                7.5618,
+                5828,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                6.5191,
+                5724,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                7.5643,
+                5672,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                6.9074,
+                5532,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                8.5313,
+                5696,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ],
+              [
+                7.8934,
+                5616,
+                "bcdf2b6b926896fa03650198ae3ae2e42ceee4c7d85037966628ce9c23215b1c"
+              ]
+            ]
+          },
+          "persistent_ms": {
+            "pysam": [
+              32.365980005124584,
+              19.902446001651697,
+              21.527217999391723,
+              17.466197998146527,
+              13.573468000686262,
+              12.805730999389198
+            ],
+            "gnc": [
+              12.303178998990916,
+              6.503894997877069,
+              5.64822099840967,
+              4.303808993427083,
+              8.479443000396714,
+              5.991558995447122
+            ]
+          }
+        }
+      }
+    }
+  }
+}

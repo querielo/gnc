@@ -1,0 +1,429 @@
+--- a/src/anchor_projection.inc
++++ b/src/anchor_projection.inc
+@@ -403,10 +403,7 @@
+                     emitted += h;
+                     continue;
+                 }
+-                if (tape && p == 1) {
+-                    const auto& m = current.back();
+-                    append_anchor(part, h, anchor_at(m, m.len - 1), 0, m.change, true, m.strand);
+-                } else if (tape) {
++                if (tape) {
+                     if (h > UINT64_MAX - next_repeat) throw GncCorruptError("tandem offset overflow");
+                     tape->repeats.push_back({next_repeat, cur - p, p, r});
+                     append_anchor(part, h, next_repeat, 1, 0, true);
+--- a/src/container.inc
++++ b/src/container.inc
+@@ -60,7 +60,6 @@
+ constexpr u64 GNC_TLV_SEEK_TABLE = 1ull;
+ constexpr u64 GNC_TLV_INTERVAL_INDEX = 2ull;
+ constexpr u64 GNC_TLV_BLOCK_INDEX = 3ull;
+-constexpr u64 GNC_TLV_PREDICTED_INDEX = 4ull;
+ constexpr size_t DEFAULT_K = 21, DEFAULT_S = 1000;
+ 
+ struct ContainerSlice {
+@@ -119,7 +118,7 @@
+             if (etag == GNC_TLV_SEEK_TABLE) {
+                 cs.seek_tlv_ptr = data + pos;
+                 cs.seek_tlv_len = static_cast<size_t>(tlen64);
+-            } else if (etag == GNC_TLV_INTERVAL_INDEX || etag == GNC_TLV_BLOCK_INDEX || etag == GNC_TLV_PREDICTED_INDEX) {
++            } else if (etag == GNC_TLV_INTERVAL_INDEX || etag == GNC_TLV_BLOCK_INDEX) {
+                 if (cs.interval_ptr) throw GncCorruptError("duplicate interval index");
+                 cs.interval_ptr = data + pos;
+                 cs.interval_len = static_cast<size_t>(tlen64);
+--- a/src/parse.inc
++++ b/src/parse.inc
+@@ -29,14 +29,13 @@
+     else
+         h_bits = opt.max_mode ? 24 : 23;
+ 
+-    // Indexed archives can reuse later records without replaying them at lookup.
+-    const u64 max_arena_bytes = opt.interval_index ? 512ull << 20 : opt.max_mode ? 185000000ull : 110000000ull;
++    const u64 max_arena_bytes = opt.max_mode ? 185000000ull : 110000000ull;
+ 
+     const int x_drop = opt.max_mode ? 24 : 18;
+     const int max_chain = opt.max_mode ? (base_size < 10000000 ? 24 : 16) : 6;
+     constexpr size_t MIN_MATCH = 20;
+     constexpr size_t MIN_INDEX_LIT = 24;
+-    const bool do_rec0_self = opt.interval_index || (fd.seqs.size() == 1) || (opt.max_mode && base_size >= 500000);
++    const bool do_rec0_self = (fd.seqs.size() == 1) || (opt.max_mode && base_size >= 500000);
+     const size_t self_flush_chunk = do_rec0_self ? (opt.max_mode ? 4096u : 8192u) : 0u;
+ 
+     size_t est_idx = std::min<size_t>(fd.total_bases, max_arena_bytes) / stride + 4096;
+@@ -153,10 +152,6 @@
+             }
+         };
+ 
+-        // Budget two eight-byte descriptors for splitting a packed literal.
+-        // Four bases per byte makes the break-even score 64.
+-        const i32 min_score = opt.interval_index ? 64 : is_rec0 ? 34 : 16;
+-        const size_t min_len = is_rec0 ? 36 : MIN_MATCH;
+         size_t lit_start = 0;
+         size_t pos = 0;
+         u64 fwd_k = 0;
+@@ -218,7 +213,9 @@
+                         break;
+                     }
+                 }
+-                if (best_len >= min_len && best_score >= min_score) {
++                const i32 min_sc = is_rec0 ? 34 : 16;
++                const size_t min_ln = is_rec0 ? 36 : MIN_MATCH;
++                if (best_len >= min_ln && best_score >= min_sc) {
+                     size_t mstart = pos + best_seq_skip;
+                     if (mstart > lit_start) emit_lit(lit_start, mstart - lit_start);
+                     emit_copy(mstart, best_len, best_ref_off, false, snps_best);
+@@ -269,7 +266,9 @@
+                         break;
+                     }
+                 }
+-                if (best_len >= min_len && best_score >= min_score) {
++                const i32 min_sc = is_rec0 ? 34 : 16;
++                const size_t min_ln = is_rec0 ? 36 : MIN_MATCH;
++                if (best_len >= min_ln && best_score >= min_sc) {
+                     size_t mstart = pos + best_seq_skip;
+                     if (mstart > lit_start) emit_lit(lit_start, mstart - lit_start);
+                     emit_copy(mstart, best_len, best_rend - best_len, true, snps_best);
+@@ -390,7 +389,9 @@
+             probe(static_cast<KeyT>(fwd_k), false);
+             if (!great()) probe(static_cast<KeyT>(rc_k), true);
+ 
+-            if (best_len >= min_len && best_score >= min_score) {
++            const i32 min_accept_score = is_rec0 ? 34 : 16;
++            const size_t min_accept_len = is_rec0 ? 36 : MIN_MATCH;
++            if (best_len >= min_accept_len && best_score >= min_accept_score) {
+                 size_t mstart = kstart - best_back;
+ 
+                 if (!is_rec0 && snps_best.size() >= 3) {
+--- a/src/random_access.inc
++++ b/src/random_access.inc
+@@ -61,8 +61,6 @@
+             std::memcpy(&v, p, sizeof(v));
+             return v;
+         }
+-        if (width == 1) return *p;
+-        if (width == 2) return u64(p[0]) | (u64(p[1]) << 8);
+         u64 v;
+         std::memcpy(&v, p, sizeof(v));
+         return v;
+@@ -78,63 +76,46 @@
+ static std::vector<u8> build_interval_index(const u8* core, size_t size) {
+     auto st = load_mode1_lite(core, size, true, true, true, true);
+     if (st.lit_codec_id != 3) throw GncFormatError("interval index requires packed literals");
+-    std::vector<u8> directory, spans;
+-    std::vector<u64> blocks;
+-    auto put = [](std::vector<u8>& dst, u64 value, size_t width = 8) {
+-        for (size_t j = 0; j < width; ++j) dst.push_back(static_cast<u8>(value >> (8 * j)));
++    std::vector<u8> directory, blocks, spans;
++    auto put = [](std::vector<u8>& dst, u64 value) {
++        for (size_t j = 0; j < 8; ++j) dst.push_back(static_cast<u8>(value >> (8 * j)));
+     };
+     LiteralTape tape;
+     walk_pieces(st, st.num_recs, &tape, [&](size_t i, const AnchorPieces& row) {
+         put(directory, anchor_end(row));
+-        put(directory, blocks.size() / 2);
++        put(directory, blocks.size() / 16);
+         for (size_t j = 0; j < row.size(); j += spans_per_block) {
+             const size_t end = std::min(row.size(), j + spans_per_block);
+-            blocks.push_back(row[end - 1].out + row[end - 1].len);
+-            blocks.push_back(spans.size());
+-            u64 next = 0, other = 0;
++            put(blocks, row[end - 1].out + row[end - 1].len);
++            put(blocks, spans.size());
++            u64 previous = 0;
+             for (size_t k = j; k < end; ++k) {
+                 const auto& p = row[k];
+                 const u64 flags = (p.step + 1) | (p.strand < 0 ? 4 : 0) | (p.change << 3);
+-                // Insertions often alternate two continuous runs. Keep both ends.
+-                const u64 a = zigzag_enc(static_cast<i64>(p.root - next));
+-                const u64 b = zigzag_enc(static_cast<i64>(p.root - other));
+-                if (flags == 2) {
+-                    const unsigned tag = (!a ? 0 : !b ? 1 : a <= b ? 2 : 3);
+-                    put_vint(spans, (p.len << 2) | tag);
+-                    if (tag >= 2) put_vint(spans, std::min(a, b));
+-                    if (tag) other = next;
+-                } else if ((flags & 7) == 2 && !a && p.len == 1) {
+-                    spans.push_back(p.change);
+-                } else {
+-                    spans.push_back(0);
+-                    put_vint(spans, ((p.len - 1) << 5) | flags);
+-                    put_vint(spans, a);
+-                    other = next;
+-                }
+-                next = anchor_at(p, p.len);
++                put_vint(spans, ((p.len - 1) << 5) | flags);
++                put_vint(spans, zigzag_enc(static_cast<i64>(p.root - previous)));
++                previous = p.root;
+             }
+         }
+         // Only rows admitted to the copy arena can be referenced later.
+         if (i && (tape.admitted.empty() || tape.admitted.back().second != i))
+             AnchorPieces{}.swap(tape.records.back());
+     });
+-    put(directory, blocks.size() / 2);
++    put(directory, blocks.size() / 16);
+ 
+     size_t cursor = 0;
+     const auto& exc = st.s_exc;
+     const u64 count = exc.empty() ? 0 : get_vint(exc.data(), exc.size(), cursor);
+     const u64 checkpoints = (count + exception_stride - 1) / exception_stride;
+-    const u64 largest = blocks.empty() ? 0 : *std::max_element(blocks.begin(), blocks.end());
+-    const u8 width = largest <= UINT8_MAX ? 1 : largest <= UINT16_MAX ? 2 : largest <= UINT32_MAX ? 4 : 8;
+-    std::vector<u8> header{3, width};
++    std::vector<u8> header{2, 8};
+     put_vint(header, st.num_recs);
+     put_vint(header, tape.repeats.size());
+     put_vint(header, checkpoints);
+     const auto bytes = header.size() + directory.size() + tape.repeats.size() * 32 +
+-                       checkpoints * 16 + blocks.size() * width + spans.size();
++                       checkpoints * 16 + blocks.size() + spans.size();
+     std::vector<u8> index;
+     index.reserve(bytes + 12);
+-    put_vint(index, GNC_TLV_PREDICTED_INDEX);
++    put_vint(index, GNC_TLV_BLOCK_INDEX);
+     put_vint(index, bytes);
+     index.insert(index.end(), header.begin(), header.end());
+     index.insert(index.end(), directory.begin(), directory.end());
+@@ -153,7 +134,7 @@
+         next += get_vint(exc.data(), exc.size(), cursor) + 1;
+         ++cursor;
+     }
+-    for (auto v : blocks) put(index, v, width);
++    index.insert(index.end(), blocks.begin(), blocks.end());
+     index.insert(index.end(), spans.begin(), spans.end());
+     return index;
+ }
+@@ -164,7 +145,6 @@
+     u64 literals;
+     const u8* encoded = nullptr;
+     size_t encoded_size = 0;
+-    bool predicted = false;
+ 
+     static size_t upper(const u8* table, size_t stride, size_t width, size_t lo, size_t hi, u64 key) {
+         while (lo < hi) {
+@@ -186,7 +166,7 @@
+ 
+     struct Cursor {
+         size_t offset = 0, limit = 0;
+-        u64 end = 0, block_end = 0, root = 0, other = 0;
++        u64 end = 0, block_end = 0, root = 0;
+     };
+ 
+     Span span(size_t row, u64 pos, Cursor& cursor) const {
+@@ -204,35 +184,18 @@
+             const u64 key = index_word(entry + width, width);
+             if (start > pos || end <= pos || end > length_here) throw GncCorruptError("invalid interval span");
+             if (!encoded) return at(start, end, key >> 5, key, pos);
+-            const u64 limit = i + 1 == piece_count ? encoded_size : index_word(entry + 3 * width, width);
++            const u64 limit = i + 1 == piece_count ? encoded_size : index_word(entry + 24);
+             if (key >= limit || limit > encoded_size) throw GncCorruptError("invalid interval block");
+             cursor = {size_t(key), size_t(limit), start, end, 0};
+         }
+         while (true) {
+             const auto start = cursor.end;
+-            auto read = [&] { return get_vint(encoded, cursor.limit, cursor.offset); };
+-            const u64 code = read();
+-            u64 root = cursor.root, len, flags;
+-            if (!predicted || !code) {
+-                flags = predicted ? read() : code;
+-                len = (flags >> 5) + 1;
+-                root += zigzag_dec(read());
+-                cursor.other = cursor.root;
+-            } else if (code < 4) {
+-                len = 1;
+-                flags = 2 | (code << 3);
+-            } else {
+-                len = code >> 2;
+-                flags = 2;
+-                if (code & 1) root = cursor.other;
+-                if (code & 3) cursor.other = cursor.root;
+-                if (code & 2) root += zigzag_dec(read());
+-            }
+-            cursor.root = predicted ? root + len * ((flags & 3) - 1) : root;
+-            cursor.end += len;
++            const u64 code = get_vint(encoded, cursor.limit, cursor.offset);
++            cursor.root += zigzag_dec(get_vint(encoded, cursor.limit, cursor.offset));
++            cursor.end += (code >> 5) + 1;
+             if (cursor.end > cursor.block_end || (cursor.end == cursor.block_end) != (cursor.offset == cursor.limit))
+                 throw GncCorruptError("invalid interval block end");
+-            if (pos < cursor.end) return at(start, cursor.end, root, flags, pos);
++            if (pos < cursor.end) return at(start, cursor.end, cursor.root, code, pos);
+         }
+     }
+ 
+@@ -282,7 +245,7 @@
+             const auto* entry = repeats + (i - 1) * 32;
+             const auto start = index_word(entry);
+             const auto pos = index_word(entry + 8), period = index_word(entry + 16);
+-            const auto row = index_word(entry + 3 * width, width);
++            const auto row = index_word(entry + 24);
+             if (!period || period > UINT64_MAX - pos || row >= records)
+                 throw GncCorruptError("invalid interval tandem");
+             const auto phase = (p.source - start) % period;
+@@ -312,11 +275,10 @@
+     explicit IntervalIndex(const ArchiveView& av) {
+         const auto* data = av.container.interval_ptr;
+         const size_t size = av.container.interval_len;
+-        if (av.core_mode != 1 || size < 2) throw GncFormatError("missing interval index");
++        if (av.core_mode != 1 || size < 2 ||
++            !((data[0] == 1 && (data[1] == 4 || data[1] == 8)) || (data[0] == 2 && data[1] == 8)))
++            throw GncFormatError("unsupported interval index");
+         width = data[1];
+-        const size_t minimum = data[0] == 3 ? 1 : data[0] == 2 ? 8 : 4;
+-        if (data[0] < 1 || data[0] > 3 || width < minimum || width > 8 || !std::has_single_bit(width))
+-            throw GncFormatError("unsupported interval index");
+         size_t p = 2;
+         const u64 n = get_vint(data, size, p), r = get_vint(data, size, p), x = get_vint(data, size, p);
+         auto section = [&](u64 count, size_t stride) {
+@@ -331,8 +293,7 @@
+         checkpoints = section(x, 16);
+         const u64 n_pieces = index_word(total);
+         pieces = section(n_pieces, 2 * width);
+-        if (data[0] >= 2) {
+-            predicted = data[0] == 3;
++        if (data[0] == 2) {
+             encoded_size = size - p;
+             encoded = section(encoded_size, 1);
+         }
+@@ -374,25 +335,16 @@
+         return static_cast<size_t>(n);
+     }
+ 
+-    StructuralRows packed_literals() const { return {bits, literals, exceptions, exceptions_size}; }
+-
+-    void visit(size_t row, size_t lo, size_t hi, auto consume) const {
++    std::string slice(size_t row, size_t lo, size_t hi) const {
++        if (lo > hi || hi > length(row)) throw GncCorruptError("interval outside record");
++        std::string seq(hi - lo, '\0');
++        auto* dest = seq.data();
+         Cursor cursor;
+         while (lo < hi) {
+             auto p = span(row, lo, cursor);
+             size_t n = static_cast<size_t>(std::min<u64>(hi, p.end) - lo);
+             p = resolve(p, n);
+             if (!n) throw GncCorruptError("empty interval span");
+-            consume(p, n);
+-            lo += n;
+-        }
+-    }
+-
+-    std::string slice(size_t row, size_t lo, size_t hi) const {
+-        if (lo > hi || hi > length(row)) throw GncCorruptError("interval outside record");
+-        std::string seq(hi - lo, '\0');
+-        auto* dest = seq.data();
+-        visit(row, lo, hi, [&](const Span& p, size_t n) {
+             const auto start = p.step < 0 ? p.source + 1 - n : p.source;
+             const size_t take = p.step == 0 ? 1 : n;
+             unpack_pairs<false>(dest, bits + start / 4, start % 4, take);
+@@ -402,7 +354,8 @@
+                 for (size_t j = 0; j < take; ++j) dest[j] = transform(static_cast<u8>(dest[j]), p.change, p.reverse);
+             if (!p.step) std::fill_n(dest + 1, n - 1, dest[0]);
+             dest += n;
+-        });
++            lo += n;
++        }
+         return seq;
+     }
+ };
+--- a/src/rows.inc
++++ b/src/rows.inc
+@@ -147,25 +147,25 @@
+     std::vector<Exceptions> blocks;
+     std::vector<u8> exceptions;
+ 
+-    void index_exceptions(const u8* data, size_t size) {
+-        if (!size) return;
++    void index_exceptions(const Mode1LiteStreams& st) {
++        if (st.s_exc.empty()) return;
+         size_t p = 0;
+-        auto next = [&] { return get_vint(data, size, p); };
++        auto next = [&] { return get_vint(st.s_exc.data(), st.s_exc.size(), p); };
+         const u64 count = next();
+         if (count > literal_count) throw GncCorruptError("invalid exception count");
+         if (count) blocks.resize((literal_count + 63) / 64);
+         u64 pos = 0;
+         for (u64 j = 0; j < count; ++j) {
+             const u64 gap = next();
+-            if (gap >= literal_count - pos || p >= size) throw GncCorruptError("invalid literal exception");
++            if (gap >= literal_count - pos || p >= st.s_exc.size()) throw GncCorruptError("invalid literal exception");
+             pos += gap;
+             auto& block = blocks[pos / 64];
+             if (!block.mask) block.rank = j;
+             block.mask |= u64{1} << (pos % 64);
+-            exceptions.push_back(data[p++]);
++            exceptions.push_back(st.s_exc[p++]);
+             ++pos;
+         }
+-        if (p != size) throw GncCorruptError("trailing literal exceptions");
++        if (p != st.s_exc.size()) throw GncCorruptError("trailing literal exceptions");
+     }
+ 
+     // Values 0..3 are packed codes. Tag other bytes to preserve all symbols.
+@@ -184,19 +184,6 @@
+ 
+   public:
+     bool packed() const { return bits != nullptr; }
+-
+-    StructuralRows(const u8* pairs, u64 count, const u8* data, size_t size) : bits(pairs), literal_count(count) {
+-        index_exceptions(data, size);
+-    }
+-
+-    void emit_run(u64 pos, u64 len, int step, unsigned change, bool reverse, auto emit) const {
+-        const unsigned flip = change ^ (reverse ? 3u : 0u);
+-        for (u64 j = 0; j < len; ++j, pos += step) {
+-            const auto c = symbol(pos);
+-            if (c >= 4 && change) throw GncCorruptError("substitution on non-ACGT base");
+-            emit(c ^ flip);
+-        }
+-    }
+ 
+     using Visitor = std::function<void(size_t, const StructuralRows&)>;
+     explicit StructuralRows(const Mode1LiteStreams& st, size_t count = SIZE_MAX, Visitor visit = {},
+@@ -224,7 +211,7 @@
+             if (literal_count > (1ull << 34) || st.comp_lit_sz != (literal_count + 3) / 4)
+                 throw GncCorruptError("invalid packed literal size");
+             bits = st.lit_ptr;
+-            index_exceptions(st.s_exc.data(), st.s_exc.size());
++            index_exceptions(st);
+             trace();
+         } else if (count == st.num_recs && st.total_lit >= 262144) {
+             require_decode("structural literal decoding");
+@@ -285,7 +272,13 @@
+                     for (u64 j = 0; j < p.len; ++j) emit(code(p.out + j));
+                     continue;
+                 }
+-                owner.emit_run(p.root, p.len, p.step, p.change, p.strand < 0, emit);
++                const unsigned flip = p.change ^ (p.strand < 0 ? 3u : 0u);
++                u64 pos = p.root;
++                for (u64 j = 0; j < p.len; ++j, pos += p.step) {
++                    const auto c = owner.symbol(pos);
++                    if (c >= 4 && p.change) throw GncCorruptError("substitution on non-ACGT base");
++                    emit(c ^ flip);
++                }
+             }
+         }
+ 
+--- a/src/sketch.inc
++++ b/src/sketch.inc
+@@ -319,22 +319,6 @@
+         const auto panel = load_aligned_panel_compressed(av.core_ptr, av.core_len);
+         names_out = resolve_sample_names(av, panel.m);
+         sketches_out = sketch_aligned_panel(panel, k, sketch_size, strategy_out);
+-        return true;
+-    }
+-    if (av.container.interval_ptr && k <= 31) {
+-        const IntervalIndex index(av);
+-        const auto literals = index.packed_literals();
+-        names_out = resolve_sample_names(av, index.size());
+-        sketches_out.resize(index.size());
+-        sketch_records(index.size(), [&](size_t i) {
+-            const size_t n = index.length(i);
+-            sketches_out[i] = short_sketch(n, k, sketch_size, [&](auto emit) {
+-                index.visit(i, 0, n, [&](const auto& p, size_t len) {
+-                    literals.emit_run(p.source, len, p.step, p.change, p.reverse, emit);
+-                });
+-            });
+-        });
+-        if (strategy_out) *strategy_out = "packed_scan";
+         return true;
+     }
+     auto st = load_mode1_lite(av.core_ptr, av.core_len, true, true, true, true);

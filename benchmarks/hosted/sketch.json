@@ -1,0 +1,199 @@
+{
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "host": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  2\nOn-line CPU(s) list:                     0,1\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) 6975P-C\nCPU family:                              6\nModel:                                   173\nThread(s) per core:                      2\nCore(s) per socket:                      1\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                5400.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nVirtualization:                          VT-x\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               48 KiB (1 instance)\nL1i cache:                               64 KiB (1 instance)\nL2 cache:                                2 MiB (1 instance)\nL3 cache:                                480 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0,1\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS Not affected; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "binaries": {
+    "full": "64a2305114e37608a81960e02460aecc5063614f7bbdbd9cf6b8c04c2bec4ddd",
+    "direct": "66f1c1a47160976c514e072b2620782325669512984df83db7f286eeb36a7624",
+    "measure": "8bd055fb913eb47707a18f3e15c7611a40be3bdc499167a9b4296eaaaa87500f"
+  },
+  "results": {
+    "plant": {
+      "input": "03717dbc57208bcca0cc0c99ff080c34fdc7d375ffe68dccfea85436ccd11bf8",
+      "records": 130,
+      "bases": 375537542,
+      "trials": [
+        [
+          "direct",
+          2237.082967,
+          93304,
+          "e4e1c1ee0a34987300317b0981378beb0ace1162718d2ae3c089acc5e0c26b9d"
+        ],
+        [
+          "full",
+          1624.05858,
+          723800,
+          "e4e1c1ee0a34987300317b0981378beb0ace1162718d2ae3c089acc5e0c26b9d"
+        ],
+        [
+          "full",
+          1614.598949,
+          723504,
+          "e4e1c1ee0a34987300317b0981378beb0ace1162718d2ae3c089acc5e0c26b9d"
+        ],
+        [
+          "direct",
+          2238.347646,
+          93308,
+          "e4e1c1ee0a34987300317b0981378beb0ace1162718d2ae3c089acc5e0c26b9d"
+        ],
+        [
+          "direct",
+          2308.301605,
+          93160,
+          "e4e1c1ee0a34987300317b0981378beb0ace1162718d2ae3c089acc5e0c26b9d"
+        ],
+        [
+          "full",
+          1629.524031,
+          723536,
+          "e4e1c1ee0a34987300317b0981378beb0ace1162718d2ae3c089acc5e0c26b9d"
+        ],
+        [
+          "full",
+          1617.201053,
+          723472,
+          "e4e1c1ee0a34987300317b0981378beb0ace1162718d2ae3c089acc5e0c26b9d"
+        ],
+        [
+          "direct",
+          2252.118993,
+          93028,
+          "e4e1c1ee0a34987300317b0981378beb0ace1162718d2ae3c089acc5e0c26b9d"
+        ],
+        [
+          "direct",
+          2244.747469,
+          93332,
+          "e4e1c1ee0a34987300317b0981378beb0ace1162718d2ae3c089acc5e0c26b9d"
+        ],
+        [
+          "full",
+          1665.115298,
+          723640,
+          "e4e1c1ee0a34987300317b0981378beb0ace1162718d2ae3c089acc5e0c26b9d"
+        ],
+        [
+          "full",
+          1624.745319,
+          723504,
+          "e4e1c1ee0a34987300317b0981378beb0ace1162718d2ae3c089acc5e0c26b9d"
+        ],
+        [
+          "direct",
+          2236.510076,
+          93100,
+          "e4e1c1ee0a34987300317b0981378beb0ace1162718d2ae3c089acc5e0c26b9d"
+        ]
+      ],
+      "checks": {},
+      "archive": "f183479fca2f65f22030f3a0b8e22f6fec7cee891d248c4c1fcb7f20d7e92972",
+      "bytes": 40690839,
+      "gaps": 0,
+      "hashes": "e4e1c1ee0a34987300317b0981378beb0ace1162718d2ae3c089acc5e0c26b9d",
+      "median": {
+        "direct": {
+          "ms": 2241.5475575,
+          "peak_KiB": 93232.0
+        },
+        "full": {
+          "ms": 1624.4019495,
+          "peak_KiB": 723520.0
+        }
+      }
+    },
+    "scurvygrass": {
+      "input": "d68e53e450053e26345ec87ec5d914b6c2c3d2259a29c545d48622810d1960b6",
+      "records": 869,
+      "bases": 617534825,
+      "trials": [
+        [
+          "direct",
+          4664.73289,
+          333664,
+          "d3f7dea071e5db8c6bba366fe30e908b94538bf1a191cd326263206f4df1b63e"
+        ],
+        [
+          "full",
+          3067.223382,
+          1122924,
+          "d3f7dea071e5db8c6bba366fe30e908b94538bf1a191cd326263206f4df1b63e"
+        ],
+        [
+          "full",
+          3063.317577,
+          1122900,
+          "d3f7dea071e5db8c6bba366fe30e908b94538bf1a191cd326263206f4df1b63e"
+        ],
+        [
+          "direct",
+          4610.721761,
+          333616,
+          "d3f7dea071e5db8c6bba366fe30e908b94538bf1a191cd326263206f4df1b63e"
+        ],
+        [
+          "direct",
+          4618.099735,
+          333804,
+          "d3f7dea071e5db8c6bba366fe30e908b94538bf1a191cd326263206f4df1b63e"
+        ],
+        [
+          "full",
+          3071.697335,
+          1122792,
+          "d3f7dea071e5db8c6bba366fe30e908b94538bf1a191cd326263206f4df1b63e"
+        ],
+        [
+          "full",
+          3040.217736,
+          1122932,
+          "d3f7dea071e5db8c6bba366fe30e908b94538bf1a191cd326263206f4df1b63e"
+        ],
+        [
+          "direct",
+          4607.580295,
+          333712,
+          "d3f7dea071e5db8c6bba366fe30e908b94538bf1a191cd326263206f4df1b63e"
+        ],
+        [
+          "direct",
+          4612.954403,
+          333740,
+          "d3f7dea071e5db8c6bba366fe30e908b94538bf1a191cd326263206f4df1b63e"
+        ],
+        [
+          "full",
+          3052.564736,
+          1122796,
+          "d3f7dea071e5db8c6bba366fe30e908b94538bf1a191cd326263206f4df1b63e"
+        ],
+        [
+          "full",
+          3059.989925,
+          1122920,
+          "d3f7dea071e5db8c6bba366fe30e908b94538bf1a191cd326263206f4df1b63e"
+        ],
+        [
+          "direct",
+          4605.654908,
+          333700,
+          "d3f7dea071e5db8c6bba366fe30e908b94538bf1a191cd326263206f4df1b63e"
+        ]
+      ],
+      "checks": {},
+      "archive": "3ed7b5460b51fd07c1ea00ffe7b581855cc8b41e325d0f18462c21eebc8aeb54",
+      "bytes": 76555861,
+      "gaps": 149,
+      "hashes": "d3f7dea071e5db8c6bba366fe30e908b94538bf1a191cd326263206f4df1b63e",
+      "median": {
+        "direct": {
+          "ms": 4611.838082,
+          "peak_KiB": 333706.0
+        },
+        "full": {
+          "ms": 3061.653751,
+          "peak_KiB": 1122910.0
+        }
+      }
+    }
+  }
+}

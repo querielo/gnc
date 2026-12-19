@@ -1,0 +1,63 @@
+--- a/src/sketch.inc
++++ b/src/sketch.inc
+@@ -321,53 +321,13 @@
+         sketches_out = sketch_aligned_panel(panel, k, sketch_size, strategy_out);
+         return true;
+     }
+-    if (av.container.interval_ptr && k <= 31) {
+-        const IntervalIndex index(av);
+-        const auto literals = index.packed_literals();
+-        names_out = resolve_sample_names(av, index.size());
+-        sketches_out.resize(index.size());
+-        sketch_records(index.size(), [&](size_t i) {
+-            const size_t n = index.length(i);
+-            sketches_out[i] = short_sketch(n, k, sketch_size, [&](auto emit) {
+-                index.visit(i, 0, n, [&](const auto& p, size_t len) {
+-                    literals.emit_run(p.source, len, p.step, p.change, p.reverse, emit);
+-                });
+-            });
+-        });
+-        if (strategy_out) *strategy_out = "packed_scan";
+-        return true;
+-    }
+-    auto st = load_mode1_lite(av.core_ptr, av.core_len, true, true, true, true);
+-    names_out = resolve_sample_names(av, st.num_recs);
+-    sketches_out.resize(st.num_recs);
+-    // Current writers emit period-one tandems. Older general motifs,
+-    // partial roots and two-cursor hashes use the ordinary packed view.
+-    if (st.lit_codec_id == 3 && k <= 31 && std::all_of(st.tandem_p.begin(), st.tandem_p.end(), [](u8 p) { return p == 1; })) {
+-        const auto plan = index_records(st.num_recs, st.ops, st.lens, st.offs, st.snp_cnts, st.tandem_p, st.max_arena,
+-                                        st.total_lit, st.total_snps);
+-        if (plan.empty() || plan.front().rec_len <= st.max_arena) {
+-            StructuralRows sources(st, st.num_recs, {}, &plan);
+-            sketch_records(plan.size(), [&](size_t i) {
+-                sketches_out[i] = short_sketch(plan[i].rec_len, k, sketch_size,
+-                                               [&](auto emit) { sources.stream_codes(st, plan, i, emit); });
+-            });
+-            if (strategy_out) *strategy_out = "packed_scan";
+-            return true;
+-        }
+-    }
+-    auto sketch = [&](size_t i, const StructuralRows& rows) {
+-        const auto row = rows[i];
+-        sketches_out[i] = bottom_codes(
+-            row.size(), k, sketch_size, [row](size_t pos) { return row.code(pos); }, [&](auto emit) { row.each_code(emit); });
+-    };
+-    if (st.lit_codec_id == 3) {
+-        StructuralRows rows(st, st.num_recs, sketch);
+-        if (strategy_out) *strategy_out = "packed_scan";
+-        return true;
+-    }
+-    StructuralRows seqs(st);
+-    if (strategy_out) *strategy_out = "decoded_scan";
+-    for (size_t i = 0; i < seqs.size(); ++i) sketch(i, seqs);
++    auto seqs = decode_gnc(av.core_ptr, av.core_len);
++    names_out = resolve_sample_names(av, seqs.size());
++    sketches_out.resize(seqs.size());
++    sketch_records(seqs.size(), [&](size_t i) {
++        sketches_out[i] = compute_minhash_sketch(seqs[i], k, sketch_size);
++    });
++    if (strategy_out) *strategy_out = "full_decode";
+     return false;
+ }
+ 

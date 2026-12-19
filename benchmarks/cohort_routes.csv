@@ -1,0 +1,11 @@
+input,strategy,min_D,median_D,max_D,mean_affected_percent
+chloroplast,certified_prefix,246,1781,2172,1.0774276685872255
+chloroplast-swap,certified_prefix,357,1719,2410,0.96321064982831
+mitochondria,certified_prefix,1318,2674,3337,0.7152206649004799
+mitochondria-swap,certified_prefix,798,1966,4542,0.5187973390795352
+fly-1,hybrid_prefix_virtual,12236,23084,37476,15.739145967667689
+fly-1-swap,hybrid_prefix_virtual,18507,23563,38133,15.982781752560618
+fly-2,hybrid_prefix_virtual,14300,18394,29293,12.659201599333937
+fly-2-swap,hybrid_prefix_virtual,996,17405,29241,11.927142133687083
+fly-3,hybrid_prefix_virtual,8736,19292,35108,13.591045263381234
+fly-3-swap,hybrid_prefix_virtual,2285,19629,35488,14.119125011482875

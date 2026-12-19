@@ -1,0 +1,55 @@
+name: Replicate coordinate and interval results
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replicate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libzstd-dev zlib1g-dev
+      - uses: mamba-org/setup-micromamba@v3
+        with:
+          environment-name: comparison
+          create-args: >-
+            -c conda-forge -c bioconda
+            agc=3.2.5 samtools=1.22.1 htslib=1.22.1
+      - name: Run in a clean results directory
+        shell: micromamba-shell {0}
+        run: bash benchmarks/scripts/replicate_provenance.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gnc-replication-${{ github.run_id }}
+          path: build/replication.*/results/
+          if-no-files-found: error
+
+  sketches:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libzstd-dev zlib1g-dev
+      - name: Build packed reader and reconstruction control
+        run: |
+          mkdir -p build/sketch-replication/control
+          cp -R src include packaging CMakeLists.txt build/sketch-replication/control/
+          patch -d build/sketch-replication/control -p1 < benchmarks/scripts/full_release_control.patch
+          cmake -S . -B build/direct -DCMAKE_BUILD_TYPE=Release -DGNC_NATIVE_OPT=OFF
+          cmake -S build/sketch-replication/control -B build/full -DCMAKE_BUILD_TYPE=Release -DGNC_NATIVE_OPT=OFF
+          cmake --build build/direct --target gnc -j 2
+          cmake --build build/full --target gnc -j 2
+          cp build/direct/gnc build/sketch-replication/direct
+          cp build/full/gnc build/sketch-replication/full
+          cc -O2 benchmarks/scripts/measure_process.c -o build/sketch-replication/measure
+      - name: Repeat the plant assembly sketch comparison
+        run: python3 -B benchmarks/scripts/replicate_sketch.py build/sketch-replication build/sketch-replication/results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gnc-sketch-replication-${{ github.run_id }}
+          path: build/sketch-replication/results/

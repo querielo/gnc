@@ -1,0 +1,401 @@
+{
+  "binaries": {
+    "half": "1ba7a945e52e594044368371eff1f6de1c57a28c67b7520efd5a37419620a445",
+    "default": "f6f84ab014896ebf6de35a331a8ab50ac61acaed930ac14598e98622ac44ad43",
+    "double": "78bda746508d4d085276e5179343fff6281f5395283458287685c2dbd58b83fa"
+  },
+  "sizes": {
+    "toad": {
+      "input": "0ab04b69d4b163f7fa48313e37b94c9c75cc095bf210522dc85b2852b94c7d40",
+      "bytes": {
+        "half": 38168,
+        "default": 35636,
+        "double": 34071
+      }
+    },
+    "fly": {
+      "input": "6772f182f161bf3cc31011f59aca09126b1e62e6086938c93471402531c95e0f",
+      "bytes": {
+        "half": 2913679,
+        "default": 2707588,
+        "double": 2476880
+      }
+    },
+    "nematode": {
+      "input": "6220146cdbbefc63c820898f5e7ee845d2dd4b999fbb52a32d003f65fc8fe0a6",
+      "bytes": {
+        "half": 2449929,
+        "default": 2433302,
+        "double": 2428151
+      }
+    },
+    "plant": {
+      "input": "03717dbc57208bcca0cc0c99ff080c34fdc7d375ffe68dccfea85436ccd11bf8",
+      "bytes": {
+        "half": 59818947,
+        "default": 52788423,
+        "double": 50328849
+      }
+    },
+    "yeast": {
+      "input": "42f700da149bff409da8bbe81165e6fe75b5fb6a6a130e606937ec8572c6e75c",
+      "bytes": {
+        "half": 45251110,
+        "default": 43909588,
+        "double": 43320713
+      }
+    },
+    "worm": {
+      "input": "79eaa47b5772d43f8ced191431f8210748f260ed7c475eaa983a6df15dcbbfbb",
+      "bytes": {
+        "half": 39835643,
+        "default": 34769817,
+        "double": 32304172
+      }
+    }
+  },
+  "panels": {
+    "fly-7": {
+      "input": "93e357527660c59ab10ffd58c0741b379ba15820561a17bb4a624b3a5e5b385a",
+      "trials": [
+        [
+          "half",
+          485.8379,
+          13112,
+          "certified_prefix"
+        ],
+        [
+          "default",
+          222.1215,
+          11800,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "double",
+          546.9418,
+          11088,
+          "streaming_virtual"
+        ],
+        [
+          "half",
+          576.7459,
+          13380,
+          "certified_prefix"
+        ],
+        [
+          "double",
+          501.4003,
+          11336,
+          "streaming_virtual"
+        ],
+        [
+          "default",
+          302.306,
+          11888,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "default",
+          329.6776,
+          12012,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "half",
+          333.8725,
+          13440,
+          "certified_prefix"
+        ],
+        [
+          "double",
+          327.2039,
+          11172,
+          "streaming_virtual"
+        ],
+        [
+          "default",
+          312.2243,
+          11952,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "double",
+          229.4022,
+          11140,
+          "streaming_virtual"
+        ],
+        [
+          "half",
+          503.0728,
+          13204,
+          "certified_prefix"
+        ],
+        [
+          "double",
+          330.0965,
+          11088,
+          "streaming_virtual"
+        ],
+        [
+          "half",
+          310.6135,
+          13296,
+          "certified_prefix"
+        ],
+        [
+          "default",
+          365.6806,
+          11720,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "double",
+          326.9015,
+          11188,
+          "streaming_virtual"
+        ],
+        [
+          "default",
+          208.6937,
+          11876,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "half",
+          407.8442,
+          13248,
+          "certified_prefix"
+        ]
+      ],
+      "hash": "ad3b0ea9b82608ce7b64a4aae81dad92ae4206744da0a1bb39ab922dd0e1bff9"
+    },
+    "fly-8": {
+      "input": "f51ca9df8261465703d50556e98b004f8fa3f3b35aca2de57a1feb41694369c2",
+      "trials": [
+        [
+          "half",
+          226.4161,
+          11248,
+          "certified_prefix"
+        ],
+        [
+          "default",
+          185.8306,
+          10724,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "double",
+          221.9126,
+          10072,
+          "streaming_virtual"
+        ],
+        [
+          "half",
+          273.2253,
+          11324,
+          "certified_prefix"
+        ],
+        [
+          "double",
+          268.4674,
+          10180,
+          "streaming_virtual"
+        ],
+        [
+          "default",
+          193.0925,
+          10804,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "default",
+          291.7958,
+          10644,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "half",
+          208.6816,
+          11416,
+          "certified_prefix"
+        ],
+        [
+          "double",
+          273.5302,
+          10228,
+          "streaming_virtual"
+        ],
+        [
+          "default",
+          159.8989,
+          10696,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "double",
+          461.8874,
+          10000,
+          "streaming_virtual"
+        ],
+        [
+          "half",
+          448.2368,
+          11232,
+          "certified_prefix"
+        ],
+        [
+          "double",
+          374.7638,
+          10216,
+          "streaming_virtual"
+        ],
+        [
+          "half",
+          165.0601,
+          11220,
+          "certified_prefix"
+        ],
+        [
+          "default",
+          248.2289,
+          10816,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "double",
+          287.5681,
+          10156,
+          "streaming_virtual"
+        ],
+        [
+          "default",
+          154.1604,
+          10876,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "half",
+          206.8547,
+          11284,
+          "certified_prefix"
+        ]
+      ],
+      "hash": "aae48173bbf1c2acce127cfeeb5046066f410c86cc58bc57e0a46fc8687d07dd"
+    },
+    "fly-9": {
+      "input": "55dc9b6cb4bb1e8eaf63ba8e4ecc0d4e9e50d1e6318d82c86013a5f0f3949af8",
+      "trials": [
+        [
+          "half",
+          448.7393,
+          12612,
+          "certified_prefix"
+        ],
+        [
+          "default",
+          297.102,
+          11672,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "double",
+          367.5458,
+          11072,
+          "streaming_virtual"
+        ],
+        [
+          "half",
+          295.2247,
+          12376,
+          "certified_prefix"
+        ],
+        [
+          "double",
+          302.1775,
+          10920,
+          "streaming_virtual"
+        ],
+        [
+          "default",
+          271.7861,
+          11716,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "default",
+          262.8741,
+          11700,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "half",
+          380.4666,
+          12584,
+          "certified_prefix"
+        ],
+        [
+          "double",
+          280.5325,
+          11208,
+          "streaming_virtual"
+        ],
+        [
+          "default",
+          282.9596,
+          11716,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "double",
+          317.4224,
+          11012,
+          "streaming_virtual"
+        ],
+        [
+          "half",
+          366.5646,
+          12452,
+          "certified_prefix"
+        ],
+        [
+          "double",
+          338.9145,
+          10964,
+          "streaming_virtual"
+        ],
+        [
+          "half",
+          356.8447,
+          12492,
+          "certified_prefix"
+        ],
+        [
+          "default",
+          318.8906,
+          11808,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "double",
+          776.6108,
+          11144,
+          "streaming_virtual"
+        ],
+        [
+          "default",
+          304.9633,
+          11844,
+          "hybrid_prefix_virtual"
+        ],
+        [
+          "half",
+          292.8734,
+          12556,
+          "certified_prefix"
+        ]
+      ],
+      "hash": "45cc0b8fcc966587e435574cf528ac91d035c1fe11880fa669e8dc268157ea86"
+    }
+  }
+}
